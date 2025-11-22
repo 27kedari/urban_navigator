@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>City Explorer — Hyderabad | Smart Urban Navigator</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: "#2563eb" } } } }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(16,24,40,0.12); }
+    .chip-active { background-color: rgba(37,99,235,0.12); color:#1e40af; border-color: rgba(37,99,235,0.25); }
+    .rating-star { color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-primary">Smart Urban Navigator</div>
+        <div class="text-sm text-gray-500">— Hyderabad</div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-gray-600">
+        <a href="user-Homepage.html" class="hover:text-primary">Home</a>
+        <a href="#" class="hover:text-primary">Explore Cities</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-64 md:h-96">
+    <img src="../images/hyderabad.jpg" alt="Hyderabad"
+         class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/50 flex items-end">
+      <div class="max-w-7xl mx-auto px-6 pb-10">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white">Hyderabad — The City of Pearls</h1>
+        <p class="text-white/90 mt-2 max-w-2xl">Heritage, biryani & booming tech — find cafes, temples, hospitals and more in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <main class="max-w-7xl mx-auto px-6 pb-20 -mt-8">
+    <div class="bg-white rounded-2xl shadow p-5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+      <!-- Search -->
+      <div class="flex-1">
+        <label class="sr-only" for="search">Search</label>
+        <div class="relative">
+          <input id="search" type="search" placeholder="Search places or keywords (e.g. 'charminar', 'biryani', 'hospital')"
+                 class="w-full border border-gray-200 rounded-xl py-3 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button id="clearSearch" title="Clear" class="absolute right-2 top-2 hidden text-gray-500 hover:text-gray-700">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category chips -->
+      <div class="flex gap-2 flex-wrap items-center">
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="all">All</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="cafes">Cafes</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="restaurants">Restaurants</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="tourist">Tourist Places</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="temples">Temples</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="hospitals">Hospitals</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="emergency">Emergency</button>
+      </div>
+
+      <div class="ml-auto hidden md:block text-sm text-gray-500">
+        Showing <span id="count">36</span> results
+      </div>
+    </div>
+
+    <!-- RESULTS GRID -->
+    <section id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Cards injected here -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      © 2025 Smart Urban Navigator. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- DATA & JS -->
+  <script>
+    // Hyderbad places data — 6 items per category
+    const places = [
+      // Cafes (6)
+      {
+        id: "cafes-h1",
+        category: "cafes",
+        name: "Cafe Niloufer",
+        img: "https://images.unsplash.com/photo-1526318472351-c75fcf0707e9?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹350",
+        info: "Classic cafe known for Irani chai and Osmania biscuits.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Cafe+Niloufer+Hyderabad"
+      },
+      {
+        id: "cafes-h2",
+        category: "cafes",
+        name: "The Roastery Coffee House",
+        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop",
+        price: "₹150–₹400",
+        info: "Artisanal coffee and a calm workspace.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Roastery+Coffee+House+Hyderabad"
+      },
+      {
+        id: "cafes-h3",
+        category: "cafes",
+        name: "UCafe - Banjara Hills",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop",
+        price: "₹180–₹450",
+        info: "Popular hangout spot with pastries and smoothies.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=UCafe+Banjara+Hills+Hyderabad"
+      },
+      {
+        id: "cafes-h4",
+        category: "cafes",
+        name: "A Slice of Heaven",
+        img: "https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹500",
+        info: "Dessert-focused cafe with creative cakes.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=A+Slice+of+Heaven+Hyderabad"
+      },
+      {
+        id: "cafes-h5",
+        category: "cafes",
+        name: "Mocha Café",
+        img: "https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?q=80&w=1200&auto=format&fit=crop",
+        price: "₹150–₹350",
+        info: "Chain cafe with relaxed seating and Wi-Fi.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Mocha+Cafe+Hyderabad"
+      },
+      {
+        id: "cafes-h6",
+        category: "cafes",
+        name: "Brew Lab",
+        img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop",
+        price: "₹140–₹360",
+        info: "Craft coffee and single-origin roasts.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Brew+Lab+Hyderabad"
+      },
+
+      // Restaurants (6)
+      {
+        id: "rest-h1",
+        category: "restaurants",
+        name: "Paradise Biryani",
+        img: "https://images.unsplash.com/photo-1541542684-8f7f72b1b8a2?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹600",
+        info: "Iconic Hyderabadi biryani chain.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Paradise+Biryani+Hyderabad"
+      },
+      {
+        id: "rest-h2",
+        category: "restaurants",
+        name: "Bawarchi",
+        img: "https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=1200&auto=format&fit=crop",
+        price: "₹180–₹500",
+        info: "Known for flavorful biryanis and kebabs.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Bawarchi+Hyderabad"
+      },
+      {
+        id: "rest-h3",
+        category: "restaurants",
+        name: "Ohri's Cuisine Court",
+        img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop",
+        price: "₹400–₹1200",
+        info: "Multi-cuisine fine dining with banquet facilities.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Ohri%27s+Cuisine+Court+Hyderabad"
+      },
+      {
+        id: "rest-h4",
+        category: "restaurants",
+        name: "Chutneys (South Indian)",
+        img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹350",
+        info: "Popular for dosas, idlis and traditional fare.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Chutneys+Hyderabad"
+      },
+      {
+        id: "rest-h5",
+        category: "restaurants",
+        name: "Café Bahar",
+        img: "https://images.unsplash.com/photo-1555992336-03a23c0f7b8e?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹500",
+        info: "Casual dining famous for biryani & kebabs.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Cafe+Bahar+Hyderabad"
+      },
+      {
+        id: "rest-h6",
+        category: "restaurants",
+        name: "ABs - Absolute Barbecues",
+        img: "https://images.unsplash.com/photo-1549931310-7c2a0c1e1f3c?q=80&w=1200&auto=format&fit=crop",
+        price: "₹600–₹1800",
+        info: "Live grills and buffet dining experience.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Absolute+Barbecues+Hyderabad"
+      },
+
+      // Tourist (6)
+      {
+        id: "tour-h1",
+        category: "tourist",
+        name: "Charminar",
+        img: "https://images.unsplash.com/photo-1542241350-9b6b9aa6f67b?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹30–₹100",
+        info: "Iconic 16th-century monument in the old city.",
+        rating: 4.7,
+        map: "https://www.google.com/maps/search/?api=1&query=Charminar+Hyderabad"
+      },
+      {
+        id: "tour-h2",
+        category: "tourist",
+        name: "Golconda Fort",
+        img: "https://images.unsplash.com/photo-1526481280698-8f1b3a7f3a73?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹50–₹200",
+        info: "Historic fort with light & sound shows.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Golconda+Fort+Hyderabad"
+      },
+      {
+        id: "tour-h3",
+        category: "tourist",
+        name: "Hussain Sagar Lake",
+        img: "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop",
+        price: "Free / Boat charges apply",
+        info: "Large lake featuring the Buddha statue on an island.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Hussain+Sagar+Hyderabad"
+      },
+      {
+        id: "tour-h4",
+        category: "tourist",
+        name: "Salar Jung Museum",
+        img: "https://images.unsplash.com/photo-1551190826-dc3e8236b780?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹20–₹100",
+        info: "One of India’s largest art museums with diverse collections.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Salar+Jung+Museum+Hyderabad"
+      },
+      {
+        id: "tour-h5",
+        category: "tourist",
+        name: "Ramoji Film City",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹800–₹2000",
+        info: "Large film studio complex and tourist attraction.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Ramoji+Film+City"
+      },
+      {
+        id: "tour-h6",
+        category: "tourist",
+        name: "Nehru Zoological Park",
+        img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹20–₹150",
+        info: "Extensive zoo home to diversified wildlife.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Nehru+Zoological+Park+Hyderabad"
+      },
+
+      // Temples (6)
+      {
+        id: "temp-h1",
+        category: "temples",
+        name: "Birla Mandir",
+        img: "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "White marble temple on a hill with panoramic city views.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Birla+Mandir+Hyderabad"
+      },
+      {
+        id: "temp-h2",
+        category: "temples",
+        name: "Chilkur Balaji Temple",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Popular temple also known as 'Visa Balaji' among devotees.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Chilkur+Balaji+Temple"
+      },
+      {
+        id: "temp-h3",
+        category: "temples",
+        name: "Sanghi Temple",
+        img: "https://images.unsplash.com/photo-1505238680356-667803448bb6?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Hilltop temple near the outskirts with scenic views.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Sanghi+Temple+Hyderabad"
+      },
+      {
+        id: "temp-h4",
+        category: "temples",
+        name: "Keesaragutta Temple",
+        img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c4?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Ancient temple dedicated to Lord Shiva.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Keesaragutta+Temple+Hyderabad"
+      },
+      {
+        id: "temp-h5",
+        category: "temples",
+        name: "Jagannath Temple",
+        img: "https://images.unsplash.com/photo-1496661628576-8e47b57c681d?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Vibrant temple celebrating Rath Yatra festivals.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Jagannath+Temple+Hyderabad"
+      },
+      {
+        id: "temp-h6",
+        category: "temples",
+        name: "Karmanghat Hanuman Temple",
+        img: "https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Ancient Hanuman temple with local religious significance.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Karmanghat+Hanuman+Temple+Hyderabad"
+      },
+
+      // Hospitals (6)
+      {
+        id: "hosp-h1",
+        category: "hospitals",
+        name: "Apollo Hospitals, Jubilee Hills",
+        img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹600–₹2000",
+        info: "Tertiary care & multi speciality services.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Apollo+Hospitals+Jubilee+Hills+Hyderabad"
+      },
+      {
+        id: "hosp-h2",
+        category: "hospitals",
+        name: "KIMS Hospital",
+        img: "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹700–₹2200",
+        info: "Large private hospital with specialty clinics.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=KIMS+Hospital+Hyderabad"
+      },
+      {
+        id: "hosp-h3",
+        category: "hospitals",
+        name: "Care Hospital",
+        img: "https://images.unsplash.com/photo-1576765607925-9e3d5fcf2f4e?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹500–₹1800",
+        info: "Well-equipped emergency and outpatient services.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Care+Hospital+Hyderabad"
+      },
+      {
+        id: "hosp-h4",
+        category: "hospitals",
+        name: "Yashoda Hospitals",
+        img: "https://images.unsplash.com/photo-1541976076758-6a2f8f4f8c47?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹700–₹2500",
+        info: "Tertiary multi-specialty hospital network.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Yashoda+Hospitals+Hyderabad"
+      },
+      {
+        id: "hosp-h5",
+        category: "hospitals",
+        name: "NIMS (Nizams Institute of Medical Sciences)",
+        img: "https://images.unsplash.com/photo-1579154200935-2b7e6a2d7c78?q=80&w=1200&auto=format&fit=crop",
+        price: "Public/Private services",
+        info: "Major teaching hospital and research institute.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=NIMS+Hyderabad"
+      },
+      {
+        id: "hosp-h6",
+        category: "hospitals",
+        name: "MaxCure Hospitals",
+        img: "https://images.unsplash.com/photo-1529307479843-0a2bd1f77f4e?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹400–₹1500",
+        info: "Network of clinics with outpatient care.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=MaxCure+Hospitals+Hyderabad"
+      },
+
+      // Emergency (6)
+      {
+        id: "emg-h1",
+        category: "emergency",
+        name: "Hyderabad City Police",
+        img: "https://images.unsplash.com/photo-1581091870629-3b9cf1fd64a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "City police headquarters & emergency services.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Hyderabad+City+Police"
+      },
+      {
+        id: "emg-h2",
+        category: "emergency",
+        name: "Hyderabad Fire Services",
+        img: "https://images.unsplash.com/photo-1532375826770-7f88a4a1b0a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 fire rescue & safety services.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Hyderabad+Fire+Station"
+      },
+      {
+        id: "emg-h3",
+        category: "emergency",
+        name: "Ambulance Services (City)",
+        img: "https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop",
+        price: "Call-based",
+        info: "Emergency ambulance network for rapid transfers.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Ambulance+Services+Hyderabad"
+      },
+      {
+        id: "emg-h4",
+        category: "emergency",
+        name: "Disaster Response Team",
+        img: "https://images.unsplash.com/photo-1526481280698-8f1b3a7f3a73?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "Local disaster management & relief coordination.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Disaster+Response+Hyderabad"
+      },
+      {
+        id: "emg-h5",
+        category: "emergency",
+        name: "Coast Guard (nearby units)",
+        img: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "Coast & river safety support (regional units).",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Coast+Guard+Hyderabad"
+      },
+      {
+        id: "emg-h6",
+        category: "emergency",
+        name: "Emergency Helpline & Crisis Center",
+        img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 helpline for urgent citizen assistance.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Emergency+Helpline+Hyderabad"
+      }
+    ];
+
+    // DOM refs
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const searchInput = document.getElementById('search');
+    const clearBtn = document.getElementById('clearSearch');
+
+    // escape HTML
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"'`=\/]/g, function(s) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/':'&#x2F;', '`':'&#x60;', '=':'&#x3D;' })[s];
+      });
+    }
+
+    // render rating stars
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5;
+      let html = '';
+      for (let i = 0; i < full; i++) html += '<i class="fa-solid fa-star rating-star"></i>';
+      if (half) html += '<i class="fa-solid fa-star-half-stroke rating-star"></i>';
+      const rem = 5 - full - (half ? 1 : 0);
+      for (let i = 0; i < rem; i++) html += '<i class="fa-regular fa-star text-gray-300"></i>';
+      return html;
+    }
+
+    // render grid
+    function renderPlaces(list) {
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">No results found</div>`;
+      } else {
+        list.forEach(p => {
+          grid.insertAdjacentHTML('beforeend', `
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover transition">
+              <div class="h-44 md:h-48 lg:h-44 w-full overflow-hidden">
+                <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-lg font-semibold">${escapeHtml(p.name)}</h3>
+                    <p class="text-sm text-gray-600 mt-1">${escapeHtml(p.info)}</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm text-gray-500">Price</div>
+                    <div class="font-medium text-primary">${escapeHtml(p.price)}</div>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-sm">
+                    <div class="flex items-center">
+                      ${renderStars(p.rating)}
+                      <span class="ml-2 text-gray-600">${p.rating.toFixed(1)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <a href="${p.map}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-50">
+                      <i class="fa-solid fa-location-dot text-primary"></i> Navigate
+                    </a>
+
+                    <a href="booking.html?item=${encodeURIComponent(p.name)}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-white text-sm hover:opacity-95">
+                      <i class="fa-solid fa-calendar-check"></i> Book Now
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `);
+        });
+      }
+      countEl.textContent = list.length;
+    }
+
+    // initial render
+    renderPlaces(places);
+
+    // chips
+    const chips = document.querySelectorAll('.category-chip');
+    chips.forEach(ch => {
+      ch.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('chip-active'));
+        ch.classList.add('chip-active');
+        applyFilters();
+      });
+    });
+    // default all
+    document.querySelector('.category-chip[data-cat="all"]').classList.add('chip-active');
+
+    function getActiveCategory() {
+      const active = document.querySelector('.category-chip.chip-active');
+      return active ? active.getAttribute('data-cat') : 'all';
+    }
+
+    function applyFilters() {
+      const cat = getActiveCategory();
+      const q = (searchInput.value || '').trim().toLowerCase();
+
+      const filtered = places.filter(p => {
+        const byCat = (cat === 'all') ? true : (p.category === cat);
+        const text = (p.name + ' ' + p.info + ' ' + p.category + ' ' + p.price).toLowerCase();
+        const byQuery = q ? text.includes(q) : true;
+        return byCat && byQuery;
+      });
+
+      renderPlaces(filtered);
+    }
+
+    // search events
+    searchInput.addEventListener('input', () => {
+      const v = searchInput.value.trim();
+      clearBtn.style.display = v ? 'block' : 'none';
+      applyFilters();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      applyFilters();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        grid.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // keyboard accessibility for chips
+    document.querySelectorAll('.category-chip').forEach((btn) => {
+      btn.setAttribute('tabindex', '0');
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+
+  </script>
+</body>
+</html>

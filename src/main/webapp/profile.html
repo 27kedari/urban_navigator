@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255,255,255,0.45);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-blue-600 to-indigo-700 min-h-screen p-8">
+
+<!-- 🔙 BACK BUTTON -->
+<div class="mb-6">
+    <button onclick="goBack()" 
+        class="glass text-white px-4 py-2 rounded-xl shadow flex items-center gap-2 hover:bg-white/30 transition">
+        <span class="material-icons">arrow_back</span> Back
+    </button>
+</div>
+
+<div class="max-w-4xl mx-auto glass shadow-xl rounded-3xl p-8">
+
+    <!-- PROFILE HEADER -->
+    <div class="flex flex-col items-center">
+        <img id="profile-photo" 
+             class="w-32 h-32 rounded-full shadow-lg object-cover border-4 border-white"
+             src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+        <label class="mt-3 text-white font-semibold cursor-pointer bg-white/20 px-4 py-1 rounded-lg shadow">
+            Change Photo
+            <input type="file" accept="image/*" id="uploadPhoto" class="hidden">
+        </label>
+
+        <h1 class="text-3xl font-bold text-white mt-4" id="header-name"></h1>
+        <p class="text-white/80" id="header-username"></p>
+    </div>
+
+    <!-- FORM -->
+    <form id="profileForm" class="mt-10 space-y-8">
+
+        <!-- PERSONAL INFO -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">Personal Information</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="font-medium">Full Name</label>
+                    <input id="fullName" type="text" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">Username</label>
+                    <input id="userName" type="text" class="input">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="font-medium">Bio</label>
+                    <textarea id="bio" rows="2" class="input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">Contact Information</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="font-medium">Email</label>
+                    <input id="email" type="email" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">Phone</label>
+                    <input id="phone" type="tel" class="input">
+                </div>
+            </div>
+        </div>
+
+        <!-- BASIC INFO -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">Basic Details</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="font-medium">Gender</label>
+                    <select id="gender" class="input">
+                        <option>Not Set</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="font-medium">Date of Birth</label>
+                    <input id="dob" type="date" class="input">
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">Address</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="font-medium">City</label>
+                    <input id="city" type="text" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">State</label>
+                    <input id="state" type="text" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">Country</label>
+                    <input id="country" type="text" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">Pincode</label>
+                    <input id="pincode" type="text" class="input">
+                </div>
+            </div>
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">Social Links</h2>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="font-medium">LinkedIn</label>
+                    <input id="linkedin" type="text" class="input">
+                </div>
+
+                <div>
+                    <label class="font-medium">GitHub</label>
+                    <input id="github" type="text" class="input">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="font-medium">Instagram</label>
+                    <input id="instagram" type="text" class="input">
+                </div>
+            </div>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div class="text-center">
+            <button type="button"
+                    onclick="saveProfile()"
+                    class="bg-blue-600 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:bg-blue-700">
+                Save Changes
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- Tailwind input class -->
+<style>
+    .input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        outline: none;
+        margin-top: 4px;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+    }
+</style>
+
+<script>
+
+    function goBack() {
+        window.location.href = "user-Homepage.html"; 
+    }
+
+    function loadData() {
+        const fields = [
+            "fullName", "userName", "bio", "email", "phone",
+            "gender", "dob", "city", "state", "country", "pincode",
+            "linkedin", "github", "instagram"
+        ];
+
+        fields.forEach(f => {
+            document.getElementById(f).value = localStorage.getItem(f) || "";
+        });
+
+        document.getElementById("header-name").innerText =
+            localStorage.getItem("fullName") || "Your Name";
+
+        document.getElementById("header-username").innerText =
+            "@" + (localStorage.getItem("userName") || "username");
+
+        const savedPhoto = localStorage.getItem("profilePhoto");
+        if (savedPhoto) {
+            document.getElementById("profile-photo").src = savedPhoto;
+        }
+    }
+
+    function saveProfile() {
+        const fields = [
+            "fullName", "userName", "bio", "email", "phone",
+            "gender", "dob", "city", "state", "country", "pincode",
+            "linkedin", "github", "instagram"
+        ];
+
+        fields.forEach(f => {
+            localStorage.setItem(f, document.getElementById(f).value);
+        });
+
+        localStorage.setItem("loggedUser", document.getElementById("fullName").value);
+
+        alert("Profile updated!");
+        loadData();
+    }
+
+    document.getElementById("uploadPhoto").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            localStorage.setItem("profilePhoto", e.target.result);
+            document.getElementById("profile-photo").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    loadData();
+</script>
+
+<!-- Google Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: #4b7bec;
+      padding: 15px;
+      color: white;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .back-btn {
+      margin-right: 10px;
+      cursor: pointer;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h3 {
+      margin-top: 30px;
+      color: #333;
+    }
+
+    .section {
+      background: white;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 95%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #4b7bec;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #3867d6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="back-btn" onclick="goBack()">←</span>
+    Settings
+  </div>
+
+  <div class="container">
+
+    <!-- PROFILE SECTION -->
+    <h3>Profile</h3>
+    <div class="section">
+      <label>Name</label>
+      <input type="text" id="name">
+
+      <label>Email</label>
+      <input type="email" id="email">
+
+      <button onclick="saveProfile()">Save</button>
+    </div>
+
+    <!-- LOCATION -->
+    <h3>Location</h3>
+    <div class="section">
+      <label>City</label>
+      <input type="text" id="city" placeholder="Enter your city">
+
+      <button onclick="saveLocation()">Save</button>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <h3>Notifications</h3>
+    <div class="section">
+      <label>
+        <input type="checkbox" id="notif"> Enable Notifications
+      </label>
+      <button onclick="saveNotif()">Save</button>
+    </div>
+
+    <!-- PRIVACY -->
+    <h3>Privacy</h3>
+    <div class="section">
+      <button onclick="clearData()">Clear All My Data</button>
+    </div>
+
+  </div>
+
+
+<script>
+  // Load previously saved data
+  window.onload = () => {
+    document.getElementById("name").value = localStorage.getItem("username") || "";
+    document.getElementById("email").value = localStorage.getItem("email") || "";
+    document.getElementById("city").value = localStorage.getItem("city") || "";
+    document.getElementById("notif").checked = localStorage.getItem("notifications") === "true";
+  };
+
+  function goBack() {
+    window.location.href = "user-Homepage.html";
+  }
+
+  function saveProfile() {
+    localStorage.setItem("username", document.getElementById("name").value);
+    localStorage.setItem("email", document.getElementById("email").value);
+    alert("Profile Updated Successfully!");
+  }
+
+  function saveLocation() {
+    localStorage.setItem("city", document.getElementById("city").value);
+    alert("Location Updated!");
+  }
+
+  function saveNotif() {
+    localStorage.setItem("notifications", document.getElementById("notif").checked);
+    alert("Notification Settings Saved!");
+  }
+
+  function clearData() {
+    localStorage.clear();
+    alert("All data cleared!");
+    window.location.reload();
+  }
+</script>
+
+</body>
+</html>

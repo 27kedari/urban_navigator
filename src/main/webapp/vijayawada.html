@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>City Explorer — Vijayawada | Smart Urban Navigator</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: "#2563eb" }
+        }
+      }
+    }
+  </script>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* small visual tweaks */
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(16,24,40,0.12); }
+    .chip-active { background-color: rgba(37,99,235,0.12); color:#1e40af; border-color: rgba(37,99,235,0.25);}
+    .rating-star { color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-primary">Smart Urban Navigator</div>
+        <div class="text-sm text-gray-500">— Vijayawada</div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-gray-600">
+        <a href="user-Homepage.html" class="hover:text-primary">Home</a>
+        <a href="#" class="hover:text-primary">Explore Cities</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-64 md:h-96">
+    <img src="https://images.unsplash.com/photo-1602524817879-5ff0d9e77f8d?q=80&w=1600&auto=format&fit=crop"
+      alt="Vijayawada" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/50 flex items-end">
+      <div class="max-w-7xl mx-auto px-6 pb-10">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white">Vijayawada — City Explorer</h1>
+        <p class="text-white/90 mt-2 max-w-2xl">Find cafes, restaurants, tourist places, temples, hospitals and emergency services — all in one place. Search, filter, navigate and book.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <main class="max-w-7xl mx-auto px-6 pb-20 -mt-8">
+    <div class="bg-white rounded-2xl shadow p-5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+      <!-- Search -->
+      <div class="flex-1">
+        <label class="sr-only" for="search">Search</label>
+        <div class="relative">
+          <input id="search" type="search" placeholder="Search places or keywords (e.g. 'durga', 'coffee', 'hospital')"
+                 class="w-full border border-gray-200 rounded-xl py-3 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button id="clearSearch" title="Clear" class="absolute right-2 top-2 hidden text-gray-500 hover:text-gray-700">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category chips -->
+      <div class="flex gap-2 flex-wrap items-center">
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="all">All</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="cafes">Cafes</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="restaurants">Restaurants</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="tourist">Tourist Places</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="temples">Temples</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="hospitals">Hospitals</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="emergency">Emergency</button>
+      </div>
+
+      <!-- Sort / info -->
+      <div class="ml-auto hidden md:block text-sm text-gray-500">
+        Showing <span id="count">36</span> results
+      </div>
+    </div>
+
+    <!-- RESULTS GRID -->
+    <section id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Cards will be injected here by JS -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      © 2025 Smart Urban Navigator. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- DATA & JS -->
+  <script>
+    // === DATA: 6 items per category (36 total) ===
+    // Replace images and map links if you have better sources.
+    const places = [
+      // Cafes (6)
+      {
+        id: "cafes-1",
+        category: "cafes",
+        name: "Café Coffee Day - MG Road",
+        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop",
+        price: "₹100–₹300",
+        info: "Popular coffee chain offering light bites and free Wi-Fi.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Cafe+Coffee+Day+Vijayawada"
+      },
+      {
+        id: "cafes-2",
+        category: "cafes",
+        name: "The Chocolate Room",
+        img: "https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?q=80&w=1200&auto=format&fit=crop",
+        price: "₹150–₹350",
+        info: "Desserts, waffles and artisanal hot chocolates.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=The+Chocolate+Room+Vijayawada"
+      },
+      {
+        id: "cafes-3",
+        category: "cafes",
+        name: "Barista",
+        img: "https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹350",
+        info: "Casual cafe with sandwiches and signature brews.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Barista+Vijayawada"
+      },
+      {
+        id: "cafes-4",
+        category: "cafes",
+        name: "Drunken Monkey Cafe",
+        img: "https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹450",
+        info: "Trendy All Day Cafe serving innovative coffee & shakes.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Drunken+Monkey+Vijayawada"
+      },
+      {
+        id: "cafes-5",
+        category: "cafes",
+        name: "Bean There Cafe",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹300",
+        info: "Cozy space for remote work and hand-crafted coffees.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Bean+There+Cafe+Vijayawada"
+      },
+      {
+        id: "cafes-6",
+        category: "cafes",
+        name: "Cafe Delight",
+        img: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop",
+        price: "₹100–₹250",
+        info: "Budget-friendly cafe with quick bites and beverages.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Cafe+Delight+Vijayawada"
+      },
+
+      // Restaurants (6)
+      {
+        id: "rest-1",
+        category: "restaurants",
+        name: "Vivaha Bhojanambu",
+        img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1200&auto=format&fit=crop",
+        price: "₹300–₹800",
+        info: "Renowned for authentic Andhra thali and biryani.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Vivaha+Bhojanambu+Vijayawada"
+      },
+      {
+        id: "rest-2",
+        category: "restaurants",
+        name: "RR Durbar",
+        img: "https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=1200&auto=format&fit=crop",
+        price: "₹250–₹700",
+        info: "Multi-cuisine restaurant with family seating.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=RR+Durbar+Vijayawada"
+      },
+      {
+        id: "rest-3",
+        category: "restaurants",
+        name: "Aharam Restaurant",
+        img: "https://images.unsplash.com/photo-1541542684-8f7f72b1b8a2?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹600",
+        info: "Comfortable local restaurant with Andhra specialties.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Aharam+Restaurant+Vijayawada"
+      },
+      {
+        id: "rest-4",
+        category: "restaurants",
+        name: "Babai Hotel",
+        img: "https://images.unsplash.com/photo-1555992336-03a23c0f7b8e?q=80&w=1200&auto=format&fit=crop",
+        price: "₹150–₹350",
+        info: "Popular for quick local meals and biryani.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Babai+Hotel+Vijayawada"
+      },
+      {
+        id: "rest-5",
+        category: "restaurants",
+        name: "Royal Spices",
+        img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop",
+        price: "₹350–₹900",
+        info: "Fine dining with traditional and fusion options.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Royal+Spices+Vijayawada"
+      },
+      {
+        id: "rest-6",
+        category: "restaurants",
+        name: "Green Leaf",
+        img: "https://images.unsplash.com/photo-1478144592103-25e218a04891?q=80&w=1200&auto=format&fit=crop",
+        price: "₹250–₹600",
+        info: "Vegetarian restaurant offering healthy meals.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Green+Leaf+Vijayawada"
+      },
+
+      // Tourist (6)
+      {
+        id: "tour-1",
+        category: "tourist",
+        name: "Prakasam Barrage",
+        img: "https://upload.wikimedia.org/wikipedia/commons/6/64/Krishna_River_and_Prakasam_Barrage.jpg",
+        price: "Free Entry",
+        info: "Iconic bridge and waterfront promenade on Krishna River.",
+        rating: 4.7,
+        map: "https://www.google.com/maps/search/?api=1&query=Prakasam+Barrage+Vijayawada"
+      },
+      {
+        id: "tour-2",
+        category: "tourist",
+        name: "Bhavani Island",
+        img: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Bhavani_Island_-_Vijayawada.jpg",
+        price: "₹50–₹200 (boat fare)",
+        info: "Large river island with gardens & boating activities.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Bhavani+Island+Vijayawada"
+      },
+      {
+        id: "tour-3",
+        category: "tourist",
+        name: "Gandhi Hill",
+        img: "https://images.unsplash.com/photo-1549888834-2a63f0b3f0b7?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Memorial park with a panoramic view of the city.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Gandhi+Hill+Vijayawada"
+      },
+      {
+        id: "tour-4",
+        category: "tourist",
+        name: "Undavalli Caves",
+        img: "https://images.unsplash.com/photo-1579546929662-711aa81148cf?q=80&w=1200&auto=format&fit=crop",
+        price: "₹20–₹50",
+        info: "Ancient rock-cut caves with historical sculptures.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Undavalli+Caves+Vijayawada"
+      },
+      {
+        id: "tour-5",
+        category: "tourist",
+        name: "Rajiv Gandhi Park",
+        img: "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Well-maintained public park ideal for morning walks.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Rajiv+Gandhi+Park+Vijayawada"
+      },
+      {
+        id: "tour-6",
+        category: "tourist",
+        name: "Undavalli Sri Krishna Temple",
+        img: "https://images.unsplash.com/photo-1559796001-7f5d9d9b8d7a?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Historic temple near the Undavalli caves with scenic views.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Undavalli+Sri+Krishna+Temple+Vijayawada"
+      },
+
+      // Temples (6)
+      {
+        id: "temp-1",
+        category: "temples",
+        name: "Kanaka Durga Temple",
+        img: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Kanaka_Durga_Temple.jpg",
+        price: "Free Entry",
+        info: "Famous hilltop temple dedicated to Goddess Durga.",
+        rating: 4.8,
+        map: "https://www.google.com/maps/search/?api=1&query=Kanaka+Durga+Temple+Vijayawada"
+      },
+      {
+        id: "temp-2",
+        category: "temples",
+        name: "Subramanya Swamy Temple",
+        img: "https://images.unsplash.com/photo-1524198266285-6a2d6f41aa9f?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Historic temple known for peaceful ambience and rituals.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Subramanya+Swamy+Temple+Vijayawada"
+      },
+      {
+        id: "temp-3",
+        category: "temples",
+        name: "Mallela Theertham (nearby)",
+        img: "https://images.unsplash.com/photo-1529307479843-0a2bd1f77f4e?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Popular pilgrimage site with waterfall and temple complex.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Mallela+Theertham"
+      },
+      {
+        id: "temp-4",
+        category: "temples",
+        name: "Sri Kanaka Durga Vari Temple - Annex",
+        img: "https://images.unsplash.com/photo-1496661628576-8e47b57c681d?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Smaller shrine & community pooja activities.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Kanaka+Durga+Temple+annex+Vijayawada"
+      },
+      {
+        id: "temp-5",
+        category: "temples",
+        name: "Ramalayam Temple",
+        img: "https://images.unsplash.com/photo-1526481280698-8f1b3a7f3a73?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Local temple hosting daily poojas.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Ramalayam+Vijayawada"
+      },
+      {
+        id: "temp-6",
+        category: "temples",
+        name: "Ayyappa Temple",
+        img: "https://images.unsplash.com/photo-1526990586926-a8a6b9d87fb1?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Popular for weekend bhajans and festivals.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Ayyappa+Temple+Vijayawada"
+      },
+
+      // Hospitals (6)
+      {
+        id: "hosp-1",
+        category: "hospitals",
+        name: "Aster Ramesh Hospitals",
+        img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹500–₹1500",
+        info: "Multi-speciality hospital with emergency and ICU facilities.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Aster+Ramesh+Hospitals+Vijayawada"
+      },
+      {
+        id: "hosp-2",
+        category: "hospitals",
+        name: "King George Hospital",
+        img: "https://images.unsplash.com/photo-1584438784815-0b8f97a3fd7b?q=80&w=1200&auto=format&fit=crop",
+        price: "Public Hospital",
+        info: "Major government hospital with extensive departments.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=King+George+Hospital+Vijayawada"
+      },
+      {
+        id: "hosp-3",
+        category: "hospitals",
+        name: "LKG Hospitals",
+        img: "https://images.unsplash.com/photo-1551601651-7cc9c4e07a55?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹600–₹1800",
+        info: "Private hospital with 24/7 emergency care.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=LKG+Hospitals+Vijayawada"
+      },
+      {
+        id: "hosp-4",
+        category: "hospitals",
+        name: "Manipal Hospital (Nearby)",
+        img: "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹700–₹2000",
+        info: "Full-service hospital with specialist clinics.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Manipal+Hospital+Vijayawada"
+      },
+      {
+        id: "hosp-5",
+        category: "hospitals",
+        name: "Aayush Hospital",
+        img: "https://images.unsplash.com/photo-1579154200935-2b7e6a2d7c78?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹400–₹1200",
+        info: "Trusted local hospital with outpatient services.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Aayush+Hospital+Vijayawada"
+      },
+      {
+        id: "hosp-6",
+        category: "hospitals",
+        name: "Nova Speciality Clinic",
+        img: "https://images.unsplash.com/photo-1576765607925-9e3d5fcf2f4e?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹500–₹1500",
+        info: "Specialist outpatient clinics and diagnostics.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Nova+Speciality+Clinic+Vijayawada"
+      },
+
+      // Emergency (6)
+      {
+        id: "emg-1",
+        category: "emergency",
+        name: "Vijayawada Police Headquarters",
+        img: "https://images.unsplash.com/photo-1581091870629-3b9cf1fd64a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "City police HQ — emergency & assistance.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Vijayawada+Police+Headquarters"
+      },
+      {
+        id: "emg-2",
+        category: "emergency",
+        name: "City Fire & Rescue Station",
+        img: "https://images.unsplash.com/photo-1532375826770-7f88a4a1b0a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 fire and rescue services.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Fire+Station+Vijayawada"
+      },
+      {
+        id: "emg-3",
+        category: "emergency",
+        name: "Ambulance Services (City)",
+        img: "https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop",
+        price: "Call-based rates",
+        info: "Emergency ambulance network for quick transfers.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Ambulance+Services+Vijayawada"
+      },
+      {
+        id: "emg-4",
+        category: "emergency",
+        name: "Coast Guard Station (nearby)",
+        img: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "Coast guard and river safety unit (Krishna river).",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Coast+Guard+Vijayawada"
+      },
+      {
+        id: "emg-5",
+        category: "emergency",
+        name: "Disaster Response Team",
+        img: "https://images.unsplash.com/photo-1526481280698-8f1b3a7f3a73?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "Local disaster management & relief coordination team.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Disaster+Response+Vijayawada"
+      },
+      {
+        id: "emg-6",
+        category: "emergency",
+        name: "Helpline & Crisis Center",
+        img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 helpline for citizens in crisis.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Helpline+Vijayawada"
+      }
+    ];
+
+    // initial render - all
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const searchInput = document.getElementById('search');
+    const clearBtn = document.getElementById('clearSearch');
+
+    function renderPlaces(list) {
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">No results found</div>`;
+      } else {
+        list.forEach(p => {
+          grid.insertAdjacentHTML('beforeend', `
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover transition">
+              <div class="h-44 md:h-48 lg:h-44 w-full overflow-hidden">
+                <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-lg font-semibold">${escapeHtml(p.name)}</h3>
+                    <p class="text-sm text-gray-600 mt-1">${escapeHtml(p.info)}</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm text-gray-500">Price</div>
+                    <div class="font-medium text-primary">${escapeHtml(p.price)}</div>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-sm">
+                    <div class="flex items-center">
+                      ${renderStars(p.rating)}
+                      <span class="ml-2 text-gray-600">${p.rating.toFixed(1)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <a href="${p.map}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-50">
+                      <i class="fa-solid fa-location-dot text-primary"></i> Navigate
+                    </a>
+
+                    <a href="booking.html?item=${encodeURIComponent(p.name)}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-white text-sm hover:opacity-95">
+                      <i class="fa-solid fa-calendar-check"></i> Book Now
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `);
+        });
+      }
+
+      // update count
+      countEl.textContent = list.length;
+    }
+
+    // Escape HTML for safety
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"'`=\/]/g, function(s) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/':'&#x2F;', '`':'&#x60;', '=':'&#x3D;' })[s];
+      });
+    }
+
+    // Render star icons based on rating (5-star scale)
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5;
+      let html = '';
+      for (let i = 0; i < full; i++) html += '<i class="fa-solid fa-star rating-star"></i>';
+      if (half) html += '<i class="fa-solid fa-star-half-stroke rating-star"></i>';
+      // fill remaining with outline
+      const rem = 5 - full - (half ? 1 : 0);
+      for (let i = 0; i < rem; i++) html += '<i class="fa-regular fa-star text-gray-300"></i>';
+      return html;
+    }
+
+    // initial
+    renderPlaces(places);
+
+    // === filtering & search ===
+    const chips = document.querySelectorAll('.category-chip');
+    chips.forEach(ch => {
+      ch.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('chip-active'));
+        ch.classList.add('chip-active');
+        const cat = ch.getAttribute('data-cat');
+        applyFilters();
+      });
+    });
+    // default active 'all'
+    document.querySelector('.category-chip[data-cat="all"]').classList.add('chip-active');
+
+    function getActiveCategory() {
+      const active = document.querySelector('.category-chip.chip-active');
+      return active ? active.getAttribute('data-cat') : 'all';
+    }
+
+    function applyFilters() {
+      const cat = getActiveCategory();
+      const q = (searchInput.value || '').trim().toLowerCase();
+
+      const filtered = places.filter(p => {
+        const byCat = (cat === 'all') ? true : (p.category === cat);
+        const text = (p.name + ' ' + p.info + ' ' + p.category + ' ' + p.price).toLowerCase();
+        const byQuery = q ? text.includes(q) : true;
+        return byCat && byQuery;
+      });
+
+      renderPlaces(filtered);
+    }
+
+    // search input events
+    searchInput.addEventListener('input', () => {
+      const v = searchInput.value.trim();
+      clearBtn.style.display = v ? 'block' : 'none';
+      applyFilters();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      applyFilters();
+    });
+
+    // Utility: allow pressing Enter to focus results (optional)
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        grid.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Accessibility: keyboard navigation for chips
+    document.querySelectorAll('.category-chip').forEach((btn) => {
+      btn.setAttribute('tabindex', '0');
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+
+  </script>
+</body>
+</html>

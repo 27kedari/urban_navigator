@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Smart Urban Navigator</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #0a2a43;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1b4b72;
+      text-decoration: none;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #008e76;
+    }
+
+    .back-btn span {
+      font-size: 20px;
+      margin-right: 6px;
+    }
+
+    .about-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0a2a43;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .about-subtitle {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #1b4b72;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .about-section {
+      margin-bottom: 30px;
+    }
+
+    .about-section h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #0a2a43;
+      border-left: 4px solid #1b4b72;
+      padding-left: 10px;
+    }
+
+    .about-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .highlight-box {
+      background: #e8eef3;
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 15px;
+      border-left: 5px solid #1b4b72;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #0a2a43;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Back Button -->
+    <div>
+      <a class="back-btn" onclick="goBack()">
+        <span>←</span> Back to Home
+      </a>
+    </div>
+
+    <h1 class="about-title">About Smart Urban Navigator</h1>
+
+    <p class="about-subtitle">
+      Your intelligent companion for exploring cities with ease, efficiency, and confidence.
+    </p>
+
+    <div class="about-section">
+      <h3>What Is Smart Urban Navigator?</h3>
+      <p>
+        Smart Urban Navigator is a modern web application designed to help users discover,
+        navigate, and understand new cities effortlessly. Whether you are a student, a traveler,
+        or a working professional relocating to a new place, the app provides accurate city
+        insights through well-organized, easy-to-understand information.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h3>Our Purpose</h3>
+      <p>
+        Cities are rich with opportunities, but navigating them can be challenging.  
+        This application bridges that gap by delivering:
+      </p>
+
+      <div class="highlight-box">
+        • Real-time city insights<br>
+        • Safe navigation options<br>
+        • Essential local resources<br>
+        • Clean user-friendly design<br>
+        • A reliable experience for all types of users
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>Technology Behind the Application</h3>
+      <p>
+        Smart Urban Navigator is built using a robust and scalable tech stack to ensure a smooth
+        experience:
+      </p>
+      <div class="highlight-box">
+        <strong>Frontend:</strong> React<br>
+        <strong>Backend:</strong> Java<br>
+        <strong>Database:</strong> SQL<br>
+        <strong>Hosting / Deployment:</strong> Modern cloud environments
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h3>Our Vision</h3>
+      <p>
+        We aim to transform urban navigation into an effortless digital experience.
+        With continuous improvements and user-focused design, Smart Urban Navigator
+        strives to become one of the most dependable city information platforms.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h3>Who We Built This For</h3>
+      <p>
+        This application is designed for:
+      </p>
+      <div class="highlight-box">
+        • Students finding colleges and facilities<br>
+        • Tourists exploring attractions<br>
+        • New residents searching for essentials<br>
+        • Anyone wanting clear and reliable city information
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Smart Urban Navigator. Crafted with dedication for seamless urban exploration.
+  </footer>
+
+  <script>
+    function goBack() {
+      window.location.href = "user-Homepage.html"; // Update with your homepage file
+    }
+  </script>
+
+</body>
+</html>

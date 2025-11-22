@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>City Explorer — Visakhapatnam | Smart Urban Navigator</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: "#2563eb" } } } }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(16,24,40,0.12); }
+    .chip-active { background-color: rgba(37,99,235,0.12); color:#1e40af; border-color: rgba(37,99,235,0.25); }
+    .rating-star { color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-bold text-primary">Smart Urban Navigator</div>
+        <div class="text-sm text-gray-500">— Visakhapatnam</div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-gray-600">
+        <a href="user-Homepage.html" class="hover:text-primary">Home</a>
+        <a href="#" class="hover:text-primary">Explore Cities</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (same style as Vijayawada) -->
+  <section class="relative h-64 md:h-96">
+    <img src="../images/visakhapatnam.jpg"
+         alt="Visakhapatnam"
+         class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/50 flex items-end">
+      <div class="max-w-7xl mx-auto px-6 pb-10">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white">Visakhapatnam — City Explorer</h1>
+        <p class="text-white/90 mt-2 max-w-2xl">Explore beaches, temples, cafes and essential services. Search, filter, navigate and book — all in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <main class="max-w-7xl mx-auto px-6 pb-20 -mt-8">
+    <div class="bg-white rounded-2xl shadow p-5 flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+      <!-- Search -->
+      <div class="flex-1">
+        <label class="sr-only" for="search">Search</label>
+        <div class="relative">
+          <input id="search" type="search" placeholder="Search places or keywords (e.g. 'beach', 'cafe', 'hospital')"
+                 class="w-full border border-gray-200 rounded-xl py-3 pl-4 pr-12 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button id="clearSearch" title="Clear" class="absolute right-2 top-2 hidden text-gray-500 hover:text-gray-700">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category chips -->
+      <div class="flex gap-2 flex-wrap items-center">
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="all">All</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="cafes">Cafes</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="restaurants">Restaurants</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="tourist">Tourist Places</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="temples">Temples</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="hospitals">Hospitals</button>
+        <button class="category-chip px-4 py-2 rounded-full border text-sm text-gray-600 bg-white hover:bg-primary/8 transition" data-cat="emergency">Emergency</button>
+      </div>
+
+      <div class="ml-auto hidden md:block text-sm text-gray-500">
+        Showing <span id="count">36</span> results
+      </div>
+    </div>
+
+    <!-- RESULTS GRID -->
+    <section id="grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- JS will inject cards here -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      © 2025 Smart Urban Navigator. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- DATA & JS -->
+  <script>
+    // Visakhapatnam places data (6 per category)
+    const places = [
+      // Cafes (6)
+      {
+        id: "cafes-v1",
+        category: "cafes",
+        name: "The Coffee Shop - RK Beach",
+        img: "https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹350",
+        info: "Beachside cafe with sea views and light bites.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=The+Coffee+Shop+RK+Beach+Visakhapatnam"
+      },
+      {
+        id: "cafes-v2",
+        category: "cafes",
+        name: "Bay Breeze Cafe",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop",
+        price: "₹150–₹400",
+        info: "Cozy interior, specialty coffees and desserts.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Bay+Breeze+Cafe+Visakhapatnam"
+      },
+      {
+        id: "cafes-v3",
+        category: "cafes",
+        name: "Cafe Amore",
+        img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹450",
+        info: "All-day cafe serving brunch and artisanal drinks.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Cafe+Amore+Visakhapatnam"
+      },
+      {
+        id: "cafes-v4",
+        category: "cafes",
+        name: "Bean & Wave",
+        img: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop",
+        price: "₹100–₹300",
+        info: "Small-batch roast coffees and pastries.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Bean+%26+Wave+Visakhapatnam"
+      },
+      {
+        id: "cafes-v5",
+        category: "cafes",
+        name: "Harbour Coffee",
+        img: "https://images.unsplash.com/photo-1521305916504-4a1121188589?q=80&w=1200&auto=format&fit=crop",
+        price: "₹120–₹300",
+        info: "Relaxed cafe near the fishing harbour.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Harbour+Coffee+Visakhapatnam"
+      },
+      {
+        id: "cafes-v6",
+        category: "cafes",
+        name: "Seagull Cafe",
+        img: "https://images.unsplash.com/photo-1516685018646-5496f42f7eb2?q=80&w=1200&auto=format&fit=crop",
+        price: "₹140–₹330",
+        info: "Outdoor seating and quick bites.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Seagull+Cafe+Visakhapatnam"
+      },
+
+      // Restaurants (6)
+      {
+        id: "rest-v1",
+        category: "restaurants",
+        name: "Dakshin - Coastal Flavors",
+        img: "https://images.unsplash.com/photo-1526318472351-c75fcf0707e9?q=80&w=1200&auto=format&fit=crop",
+        price: "₹400–₹1200",
+        info: "Traditional coastal Andhra seafood specialties.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Dakshin+Visakhapatnam"
+      },
+      {
+        id: "rest-v2",
+        category: "restaurants",
+        name: "Seaside Biryani House",
+        img: "https://images.unsplash.com/photo-1604908177522-0f6d6b2b6b3a?q=80&w=1200&auto=format&fit=crop",
+        price: "₹250–₹700",
+        info: "Famous for flavorful biryanis and curries.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Seaside+Biryani+House+Visakhapatnam"
+      },
+      {
+        id: "rest-v3",
+        category: "restaurants",
+        name: "Ocean's Plate",
+        img: "https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1200&auto=format&fit=crop",
+        price: "₹350–₹900",
+        info: "Fine dining with an ocean view (reservations recommended).",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Ocean%27s+Plate+Visakhapatnam"
+      },
+      {
+        id: "rest-v4",
+        category: "restaurants",
+        name: "Harbour View Diner",
+        img: "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=1200&auto=format&fit=crop",
+        price: "₹300–₹800",
+        info: "Family-friendly diner serving coastal and continental dishes.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Harbour+View+Diner+Visakhapatnam"
+      },
+      {
+        id: "rest-v5",
+        category: "restaurants",
+        name: "Spice Route",
+        img: "https://images.unsplash.com/photo-1549931310-7c2a0c1e1f3c?q=80&w=1200&auto=format&fit=crop",
+        price: "₹350–₹850",
+        info: "Contemporary Indian cuisine with a coastal touch.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Spice+Route+Visakhapatnam"
+      },
+      {
+        id: "rest-v6",
+        category: "restaurants",
+        name: "Green Garden Veg",
+        img: "https://images.unsplash.com/photo-1512058564366-c9e3fca38f83?q=80&w=1200&auto=format&fit=crop",
+        price: "₹200–₹550",
+        info: "Popular vegetarian restaurant with healthy options.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Green+Garden+Veg+Visakhapatnam"
+      },
+
+      // Tourist (6)
+      {
+        id: "tour-v1",
+        category: "tourist",
+        name: "RK Beach (Rama Krishna Beach)",
+        img: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c4?q=80&w=1200&auto=format&fit=crop",
+        price: "Free",
+        info: "Popular city beach with promenades and food stalls.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=RK+Beach+Visakhapatnam"
+      },
+      {
+        id: "tour-v2",
+        category: "tourist",
+        name: "Kailasagiri",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹20–₹50 (park & ropeway)",
+        info: "Hilltop park with panoramic city & sea views, ropeway access.",
+        rating: 4.7,
+        map: "https://www.google.com/maps/search/?api=1&query=Kailasagiri+Visakhapatnam"
+      },
+      {
+        id: "tour-v3",
+        category: "tourist",
+        name: "Bheemunipatnam Beach",
+        img: "https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1200&auto=format&fit=crop",
+        price: "Free",
+        info: "Quiet beach with historic town and colonial structures.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Bheemunipatnam+Beach"
+      },
+      {
+        id: "tour-v4",
+        category: "tourist",
+        name: "Dolphin's Nose",
+        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop",
+        price: "Free",
+        info: "Cliff viewpoint offering dramatic coastal panoramas.",
+        rating: 4.6,
+        map: "https://www.google.com/maps/search/?api=1&query=Dolphin%27s+Nose+Visakhapatnam"
+      },
+      {
+        id: "tour-v5",
+        category: "tourist",
+        name: "Indira Gandhi Zoological Park",
+        img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop",
+        price: "Entry: ₹30–₹100",
+        info: "Well-maintained zoo with varied wildlife exhibits.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Indira+Gandhi+Zoological+Park+Visakhapatnam"
+      },
+      {
+        id: "tour-v6",
+        category: "tourist",
+        name: "Simhachalam Temple (nearby)",
+        img: "https://images.unsplash.com/photo-1580128630405-d8b1b6a6b0f3?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Historic hill temple with rich cultural significance.",
+        rating: 4.5,
+        map: "https://www.google.com/maps/search/?api=1&query=Simhachalam+Temple+Visakhapatnam"
+      },
+
+      // Temples (6)
+      {
+        id: "temp-v1",
+        category: "temples",
+        name: "Simhachalam Temple",
+        img: "https://images.unsplash.com/photo-1504274066651-8d31a536b11a?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Ancient temple dedicated to Lord Varaha Narasimha.",
+        rating: 4.7,
+        map: "https://www.google.com/maps/search/?api=1&query=Simhachalam+Temple"
+      },
+      {
+        id: "temp-v2",
+        category: "temples",
+        name: "Sivaramakrishna Temple",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Local temple with daily rituals and bhajans.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Sivaramakrishna+Temple+Visakhapatnam"
+      },
+      {
+        id: "temp-v3",
+        category: "temples",
+        name: "Rama Krishna Beach Temple (Shrine)",
+        img: "https://images.unsplash.com/photo-1505238680356-667803448bb6?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Small shrine located near RK Beach promenade.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=RK+Beach+Temple+Visakhapatnam"
+      },
+      {
+        id: "temp-v4",
+        category: "temples",
+        name: "Srikakulam Varaha Temple (nearby)",
+        img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Historic temple visited by pilgrims from the region.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=Srikakulam+Varaha+Temple"
+      },
+      {
+        id: "temp-v5",
+        category: "temples",
+        name: "Bheemili Temple Complex",
+        img: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Coastal temple complex with local festivals.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Bheemili+Temple+Visakhapatnam+temple"
+      },
+      {
+        id: "temp-v6",
+        category: "temples",
+        name: "Annavaram (nearby shrine)",
+        img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop",
+        price: "Free Entry",
+        info: "Popular hill shrine visited on pilgrimage routes.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Annavaram+Temple"
+      },
+
+      // Hospitals (6)
+      {
+        id: "hosp-v1",
+        category: "hospitals",
+        name: "Apollo Hospitals, Visakhapatnam",
+        img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹600–₹2000",
+        info: "Tertiary care hospital with emergency & ICU facilities.",
+        rating: 4.4,
+        map: "https://www.google.com/maps/search/?api=1&query=Apollo+Hospitals+Visakhapatnam"
+      },
+      {
+        id: "hosp-v2",
+        category: "hospitals",
+        name: "King George Hospital (Govt)",
+        img: "https://images.unsplash.com/photo-1584438784815-0b8f97a3fd7b?q=80&w=1200&auto=format&fit=crop",
+        price: "Public Hospital",
+        info: "Large government hospital serving the city.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=King+George+Hospital+Visakhapatnam"
+      },
+      {
+        id: "hosp-v3",
+        category: "hospitals",
+        name: "KIMS Visakhapatnam",
+        img: "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹700–₹2200",
+        info: "Private multi-specialty hospital with diagnostics.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=KIMS+Visakhapatnam"
+      },
+      {
+        id: "hosp-v4",
+        category: "hospitals",
+        name: "SevenHills Hospital (nearby)",
+        img: "https://images.unsplash.com/photo-1576765607925-9e3d5fcf2f4e?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹700–₹2500",
+        info: "Well-equipped private hospital with specialist clinics.",
+        rating: 4.3,
+        map: "https://www.google.com/maps/search/?api=1&query=SevenHills+Hospital+Visakhapatnam"
+      },
+      {
+        id: "hosp-v5",
+        category: "hospitals",
+        name: "Lifeline Medical Centre",
+        img: "https://images.unsplash.com/photo-1579154200935-2b7e6a2d7c78?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹400–₹1500",
+        info: "Trusted local hospital with outpatient services.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Lifeline+Medical+Centre+Visakhapatnam"
+      },
+      {
+        id: "hosp-v6",
+        category: "hospitals",
+        name: "Care & Cure Clinics",
+        img: "https://images.unsplash.com/photo-1541976076758-6a2f8f4f8c47?q=80&w=1200&auto=format&fit=crop",
+        price: "Consult: ₹350–₹1200",
+        info: "Multiple specialist clinics and diagnostics.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Care+%26+Cure+Clinics+Visakhapatnam"
+      },
+
+      // Emergency (6)
+      {
+        id: "emg-v1",
+        category: "emergency",
+        name: "Visakhapatnam City Police",
+        img: "https://images.unsplash.com/photo-1581091870629-3b9cf1fd64a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "City police headquarters – emergency assistance.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Visakhapatnam+City+Police"
+      },
+      {
+        id: "emg-v2",
+        category: "emergency",
+        name: "Visakhapatnam Fire Station",
+        img: "https://images.unsplash.com/photo-1532375826770-7f88a4a1b0a6?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 fire rescue and safety services.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Visakhapatnam+Fire+Station"
+      },
+      {
+        id: "emg-v3",
+        category: "emergency",
+        name: "Ambulance Network (City)",
+        img: "https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1200&auto=format&fit=crop",
+        price: "Call-based",
+        info: "Emergency ambulance services across the city.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Ambulance+Services+Visakhapatnam"
+      },
+      {
+        id: "emg-v4",
+        category: "emergency",
+        name: "Coast Guard (Vizag Unit)",
+        img: "https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "River & coastal safety unit guarding the coastline.",
+        rating: 4.2,
+        map: "https://www.google.com/maps/search/?api=1&query=Coast+Guard+Visakhapatnam"
+      },
+      {
+        id: "emg-v5",
+        category: "emergency",
+        name: "Disaster Response Team",
+        img: "https://images.unsplash.com/photo-1526481280698-8f1b3a7f3a73?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "Local disaster management & relief coordination.",
+        rating: 4.0,
+        map: "https://www.google.com/maps/search/?api=1&query=Disaster+Response+Visakhapatnam"
+      },
+      {
+        id: "emg-v6",
+        category: "emergency",
+        name: "Emergency Helpline & Crisis Center",
+        img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+        price: "—",
+        info: "24/7 helpline for urgent citizen assistance.",
+        rating: 4.1,
+        map: "https://www.google.com/maps/search/?api=1&query=Emergency+Helpline+Visakhapatnam"
+      }
+    ];
+
+    // DOM references
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const searchInput = document.getElementById('search');
+    const clearBtn = document.getElementById('clearSearch');
+
+    // Utility: escape HTML
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"'`=\/]/g, function(s) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '/':'&#x2F;', '`':'&#x60;', '=':'&#x3D;' })[s];
+      });
+    }
+
+    // Render star icons
+    function renderStars(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5;
+      let html = '';
+      for (let i = 0; i < full; i++) html += '<i class="fa-solid fa-star rating-star"></i>';
+      if (half) html += '<i class="fa-solid fa-star-half-stroke rating-star"></i>';
+      const rem = 5 - full - (half ? 1 : 0);
+      for (let i = 0; i < rem; i++) html += '<i class="fa-regular fa-star text-gray-300"></i>';
+      return html;
+    }
+
+    // Render places into grid
+    function renderPlaces(list) {
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">No results found</div>`;
+      } else {
+        list.forEach(p => {
+          grid.insertAdjacentHTML('beforeend', `
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover transition">
+              <div class="h-44 md:h-48 lg:h-44 w-full overflow-hidden">
+                <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-lg font-semibold">${escapeHtml(p.name)}</h3>
+                    <p class="text-sm text-gray-600 mt-1">${escapeHtml(p.info)}</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-sm text-gray-500">Price</div>
+                    <div class="font-medium text-primary">${escapeHtml(p.price)}</div>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-sm">
+                    <div class="flex items-center">
+                      ${renderStars(p.rating)}
+                      <span class="ml-2 text-gray-600">${p.rating.toFixed(1)}</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <a href="${p.map}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-50">
+                      <i class="fa-solid fa-location-dot text-primary"></i> Navigate
+                    </a>
+
+                    <a href="booking.html?item=${encodeURIComponent(p.name)}" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-white text-sm hover:opacity-95">
+                      <i class="fa-solid fa-calendar-check"></i> Book Now
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `);
+        });
+      }
+      countEl.textContent = list.length;
+    }
+
+    // initial render (all)
+    renderPlaces(places);
+
+    // filtering & search logic
+    const chips = document.querySelectorAll('.category-chip');
+    chips.forEach(ch => {
+      ch.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('chip-active'));
+        ch.classList.add('chip-active');
+        applyFilters();
+      });
+    });
+    // default 'all' active
+    document.querySelector('.category-chip[data-cat="all"]').classList.add('chip-active');
+
+    function getActiveCategory() {
+      const active = document.querySelector('.category-chip.chip-active');
+      return active ? active.getAttribute('data-cat') : 'all';
+    }
+
+    function applyFilters() {
+      const cat = getActiveCategory();
+      const q = (searchInput.value || '').trim().toLowerCase();
+
+      const filtered = places.filter(p => {
+        const byCat = (cat === 'all') ? true : (p.category === cat);
+        const text = (p.name + ' ' + p.info + ' ' + p.category + ' ' + p.price).toLowerCase();
+        const byQuery = q ? text.includes(q) : true;
+        return byCat && byQuery;
+      });
+
+      renderPlaces(filtered);
+    }
+
+    // search input events
+    searchInput.addEventListener('input', () => {
+      const v = searchInput.value.trim();
+      clearBtn.style.display = v ? 'block' : 'none';
+      applyFilters();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      applyFilters();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        grid.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // keyboard accessibility for chips
+    document.querySelectorAll('.category-chip').forEach((btn) => {
+      btn.setAttribute('tabindex', '0');
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+
+  </script>
+</body>
+</html>

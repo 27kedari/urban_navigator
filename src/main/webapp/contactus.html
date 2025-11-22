@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Smart Urban Navigator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #0a2a43;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1b4b72;
+      text-decoration: none;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #008e76;
+    }
+
+    .back-btn span {
+      font-size: 20px;
+      margin-right: 6px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #0a2a43;
+    }
+
+    p.subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #1b4b72;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #0a2a43;
+    }
+
+    input, textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #1b4b72;
+      box-shadow: 0 0 5px rgba(27, 75, 114, 0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #1b4b72;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #008e76;
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      padding: 20px;
+      background: #e8eef3;
+      border-radius: 12px;
+    }
+
+    .contact-info h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #0a2a43;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #0a2a43;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Back Button -->
+    <div>
+      <a class="back-btn" onclick="goBack()">
+        <span>←</span> Back to Home
+      </a>
+    </div>
+
+    <h1>Contact Us</h1>
+    <p class="subtitle">We would love to hear from you! Send us a message or reach out via our contact details below.</p>
+
+    <!-- Contact Form -->
+    <form id="contactForm">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" required placeholder="Enter your name">
+      </div>
+      <div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" required placeholder="Subject of your message">
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" required placeholder="Write your message here..."></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Contact Details -->
+    <div class="contact-info">
+      <h3>Our Contact Information</h3>
+      <p><strong>Email:</strong> support@smarturbannavigator.com</p>
+      <p><strong>Phone:</strong> +91 9876543210</p>
+      <p><strong>Address:</strong> 123 Smart City Avenue, Tech Park, India</p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 Smart Urban Navigator. All rights reserved.
+  </footer>
+
+  <script>
+    function goBack() {
+      window.location.href = "user-Homepage.html"; // Update with your homepage path
+    }
+
+    // Handle form submission
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !subject || !message) {
+        alert("Please fill out all fields.");
+        return;
+      }
+
+      // Save to localStorage for demonstration
+      localStorage.setItem("contactName", name);
+      localStorage.setItem("contactEmail", email);
+      localStorage.setItem("contactSubject", subject);
+      localStorage.setItem("contactMessage", message);
+
+      alert("Thank you for contacting us! We'll get back to you soon.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

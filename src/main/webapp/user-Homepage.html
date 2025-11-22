@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Urban Navigator - Home</title>
+  <link rel="stylesheet" href="Homepage.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; margin:0; background:#f5f7fa; color:#0a2a43; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:15px 50px; background:#1b4b72; color:#fff; position:relative; }
+    header .logo { font-size:1.5rem; font-weight:bold; }
+    header nav a { margin:0 12px; color:#fff; text-decoration:none; font-weight:500; }
+    header .user-icon { cursor:pointer; display:flex; align-items:center; gap:8px; font-weight:600; }
+    .profile-popup { position:absolute; top:60px; right:50px; width:200px; background:#fff; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.15); }
+    .profile-popup-content { padding:15px; }
+    .profile-popup-content hr { margin:10px 0; }
+    .profile-popup-content ul { list-style:none; padding:0; }
+    .profile-popup-content li { margin:8px 0; }
+    .profile-popup-content a { text-decoration:none; color:#1b4b72; font-weight:500; }
+    .main-content { max-width:1100px; margin:40px auto; padding:0 20px; }
+    .welcome-card { background:#fff; padding:25px; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.08); margin-bottom:40px; }
+    .search-section { margin-bottom:50px; position:relative; }
+    #citySearch { width:100%; padding:12px 15px; border-radius:10px; border:1px solid #cbd5e1; outline:none; }
+    .suggestions-box { position:absolute; top:45px; left:0; right:0; background:#fff; border:1px solid #cbd5e1; border-radius:10px; max-height:200px; overflow-y:auto; display:none; z-index:10; }
+    .suggestions-box div { padding:10px 15px; cursor:pointer; }
+    .suggestions-box div:hover { background:#f0f4f8; }
+    .features-section { margin-bottom:60px; }
+    .section-title { font-size:1.8rem; margin-bottom:25px; color:#1b4b72; text-align:center; }
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; }
+    .feature-card { background:#fff; padding:20px; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.08); text-align:center; transition:transform 0.3s; }
+    .feature-card:hover { transform:translateY(-5px); }
+    .feature-icon { font-size:2.5rem; color:#1b4b72; margin-bottom:15px; }
+    .feature-card h3 { font-size:1.2rem; margin-bottom:10px; color:#1b4b72; }
+    .feature-card p { font-size:0.95rem; margin-bottom:15px; line-height:1.5; }
+    .learn-more { text-decoration:none; color:#00bfa5; font-weight:600; }
+    footer { background:#1b4b72; color:#fff; padding:40px 50px; }
+    .footer-container { display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; }
+    .footer-section h3, .footer-section h4 { margin-bottom:12px; }
+    .footer-section p, .footer-section li, .footer-section a { font-size:0.9rem; color:#fff; }
+    .footer-section ul { list-style:none; padding:0; }
+    .footer-bottom { text-align:center; margin-top:25px; font-size:0.85rem; opacity:0.8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Smart Urban Navigator</div>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="contactus.html">Contact Us</a>
+      <a href="Transportinfo.html">Transport Info</a>
+      <a href="smartservices.html">Smart Services</a>
+      <a href="emergency.html">Emergency Help</a>
+      <a href="feedback.html">Feedback</a>
+    </nav>
+    <div class="user-icon">
+      <span id="user-top-name"></span>
+      <i class="fas fa-user-circle"></i>
+    </div>
+    <div id="profile-popup" class="profile-popup" style="display:none;">
+      <div class="profile-popup-content">
+        <div class="profile-initial">
+          <span id="profile-initial"></span>
+        </div>
+        <div class="profile-username" id="profile-popup-username"></div>
+        <hr>
+        <ul>
+          <li><a href="profile.html" id="my-profile-btn">My Profile</a></li>
+          <li><a href="settings.html" id="settings-btn">Settings</a></li>
+          <li><a href="#" id="logout-btn">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <div class="welcome-card">
+      <h1>Welcome, <span id="username"></span>!</h1>
+      <p>Navigate your city smarter — access transport data, explore services, and get real-time updates on everything your smart city has to offer.</p>
+    </div>
+
+    <div class="search-section">
+      <input type="text" id="citySearch" placeholder="Search cities in Andhra Pradesh or Hyderabad..." autocomplete="off">
+      <div id="suggestions" class="suggestions-box"></div>
+    </div>
+  </div>
+
+  <!-- FEATURE CARDS SECTION -->
+  <div class="features-section">
+    <h2 class="section-title">Quick Access</h2>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <i class="fas fa-info-circle feature-icon"></i>
+        <h3>About</h3>
+        <p>Learn more about Smart Urban Navigator and how it helps you explore and navigate cities efficiently.</p>
+        <a href="about.html" class="learn-more">Go to About →</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-phone feature-icon"></i>
+        <h3>Contact Us</h3>
+        <p>Get in touch with us for support, suggestions, or any queries regarding city navigation services.</p>
+        <a href="contactus.html" class="learn-more">Contact →</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-bus feature-icon"></i>
+        <h3>Transport Info</h3>
+        <p>Check city transport services, bus routes, metro timings, and traffic updates in real time.</p>
+        <a href="Transportinfo.html" class="learn-more">View Transport →</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-cogs feature-icon"></i>
+        <h3>Smart Services</h3>
+        <p>Access digital city services such as smart parking, public WiFi, and other smart utilities.</p>
+        <a href="smartservices.html" class="learn-more">Explore Services →</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-ambulance feature-icon"></i>
+        <h3>Emergency Help</h3>
+        <p>Quick access to hospitals, police, fire stations, and emergency contacts in your city.</p>
+        <a href="emergency.html" class="learn-more">Emergency →</a>
+      </div>
+
+      <div class="feature-card">
+        <i class="fas fa-comments feature-icon"></i>
+        <h3>Feedback</h3>
+        <p>Provide your feedback to improve smart city services and user experience.</p>
+        <a href="feedback.html" class="learn-more">Give Feedback →</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h3>Smart Urban Navigator</h3>
+        <p>
+          Smart Urban Navigator helps citizens explore cities through intelligent 
+          tools, smart dashboards, and real-time city insights to improve daily 
+          living and promote sustainable development.
+        </p>
+      </div>
+
+      <div class="footer-section links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="Transportinfo.html">Transport Info</a></li>
+          <li><a href="smartservices.html">Smart Services</a></li>
+          <li><a href="emergency.html">Emergency Help</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section contact">
+        <h4>Contact Us</h4>
+        <p>Email: support@smartnavigator.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Andhra Pradesh, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Smart Urban Navigator. All Rights Reserved.
+    </div>
+  </footer>
+
+<script>
+const cities = [
+  "Vijayawada", "Guntur", "Visakhapatnam", "Kurnool", "Tirupati",
+  "Hyderabad"
+];
+
+const citySearch = document.getElementById("citySearch");
+const suggestions = document.getElementById("suggestions");
+
+// Function to show suggestions based on input
+function showSuggestions(query) {
+  suggestions.innerHTML = "";
+
+  let filtered = query
+    ? cities.filter(city => city.toLowerCase().includes(query.toLowerCase()))
+    : cities; // If query is empty, show all cities
+
+  if (filtered.length === 0) {
+    suggestions.innerHTML = "<div>No results found</div>";
+  } else {
+    filtered.forEach(city => {
+      const div = document.createElement("div");
+      div.textContent = city;
+      div.addEventListener("click", () => {
+        const page = city.toLowerCase().replace(/\s+/g, "") + ".html";
+        window.location.href = page;
+      });
+      suggestions.appendChild(div);
+    });
+  }
+
+  suggestions.style.display = "block";
+}
+
+// Show suggestions on keyup
+citySearch.addEventListener("keyup", () => {
+  const query = citySearch.value;
+  showSuggestions(query);
+});
+
+// Show all cities when input is focused
+citySearch.addEventListener("focus", () => {
+  showSuggestions(citySearch.value);
+});
+
+// Hide suggestions if clicked outside
+document.addEventListener("click", (e) => {
+  if (!citySearch.contains(e.target) && !suggestions.contains(e.target)) {
+    suggestions.style.display = "none";
+  }
+});
+
+// PROFILE POPUP
+const userIcon = document.querySelector(".user-icon");
+const profilePopup = document.getElementById("profile-popup");
+const logoutBtn = document.getElementById("logout-btn");
+const popupUsername = document.getElementById("profile-popup-username");
+const popupInitial = document.getElementById("profile-initial");
+
+let email = localStorage.getItem("email") || "";
+let userName = localStorage.getItem("loggedUser") || "User";
+
+// Extract letters from email before '@'
+if (email.includes("@")) {
+    let part = email.split("@")[0];
+    userName = part.replace(/[^a-zA-Z]/g, "");
+}
+
+document.getElementById("user-top-name").innerText = userName || "User";
+document.getElementById("username").innerText = userName || "User";
+popupUsername.innerText = userName || "User";
+popupInitial.innerText = userName.charAt(0).toUpperCase();
+
+// Toggle popup
+userIcon.addEventListener("click", () => {
+  profilePopup.style.display = profilePopup.style.display === "none" ? "block" : "none";
+});
+
+document.addEventListener("click", (e) => {
+  if (!userIcon.contains(e.target) && !profilePopup.contains(e.target)) {
+    profilePopup.style.display = "none";
+  }
+});
+
+logoutBtn.addEventListener("click", () => {
+  localStorage.removeItem("loggedUser");
+  alert("Logged out successfully!");
+  window.location.href = "index.html";
+});
+
+// Profile & Settings buttons
+document.getElementById("my-profile-btn").addEventListener("click", function (e) {
+  e.preventDefault(); window.location.href = "profile.html";
+});
+document.getElementById("settings-btn").addEventListener("click", function (e) {
+  e.preventDefault(); window.location.href = "settings.html";
+});
+</script>
+</body>
+</html>

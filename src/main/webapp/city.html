@@ -1,0 +1,256 @@
+<!-- city.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>City Explorer</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <style>
+    /* small custom overrides */
+    .chip { @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800; }
+    .modal-backdrop { background: rgba(0,0,0,0.5); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- include city data -->
+  <script src="city-data.js"></script>
+
+  <!-- NAV / HEADER -->
+  <header class="bg-white shadow-sm sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="text-2xl font-semibold text-blue-600">Smart Urban Navigator</div>
+        <nav class="hidden md:flex gap-4 text-sm">
+          <a href="Homepage.html" class="text-gray-600 hover:text-blue-600">Home</a>
+          <a href="city-explorer.html" class="text-gray-600 hover:text-blue-600">Explore Cities</a>
+          <a href="#" class="text-gray-600 hover:text-blue-600">Transport</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div id="usernameTop" class="text-sm text-gray-700"></div>
+        <button id="profileBtn" class="p-2 rounded-full hover:bg-gray-100">
+          <span class="material-icons text-2xl text-gray-700">account_circle</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTAINER -->
+  <main id="app" class="max-w-6xl mx-auto p-4">
+
+    <!-- Banner -->
+    <section id="banner" class="rounded-lg overflow-hidden shadow-lg bg-white">
+      <div class="relative h-56 md:h-72">
+        <img id="cityImage" src="" alt="city" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        <div class="absolute bottom-6 left-6 text-white">
+          <h1 id="cityName" class="text-3xl md:text-4xl font-bold"></h1>
+          <p id="cityTag" class="mt-1 text-sm md:text-base"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick info + search -->
+    <section class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="col-span-2 bg-white p-4 rounded-lg shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm text-gray-500">Population</div>
+            <div id="cityPop" class="text-lg font-semibold text-gray-800"></div>
+          </div>
+
+          <div>
+            <div class="text-sm text-gray-500">Coordinates</div>
+            <div id="cityCoords" class="text-right text-sm text-gray-700"></div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <input id="localSearch" type="text" placeholder="Search within city (restaurants, hotels...)" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-lg shadow-sm">
+        <div class="text-sm text-gray-500">Nearby Transport</div>
+        <div id="transportSummary" class="mt-2 text-sm text-gray-700"></div>
+        <div class="mt-3 text-sm text-gray-600">Stations:</div>
+        <ul id="transportList" class="mt-1 list-disc ml-5 text-sm text-gray-700"></ul>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="mt-6 bg-white p-4 rounded-lg shadow-sm">
+      <div class="flex gap-3 flex-wrap">
+        <button data-filter="all" class="filterBtn px-4 py-2 bg-blue-600 text-white rounded-full text-sm">All Places</button>
+        <button data-filter="attraction" class="filterBtn px-4 py-2 bg-white border text-gray-700 rounded-full text-sm">Attractions</button>
+        <button data-filter="restaurants" class="filterBtn px-4 py-2 bg-white border text-gray-700 rounded-full text-sm">Restaurants</button>
+        <button data-filter="hotels" class="filterBtn px-4 py-2 bg-white border text-gray-700 rounded-full text-sm">Hotels</button>
+        <button data-filter="cafes" class="filterBtn px-4 py-2 bg-white border text-gray-700 rounded-full text-sm">Cafes</button>
+        <button data-filter="emergency" class="filterBtn px-4 py-2 bg-white border text-gray-700 rounded-full text-sm">Emergency</button>
+      </div>
+    </section>
+
+    <!-- RESULTS GRID -->
+    <section id="results" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+    <!-- About -->
+    <section id="about" class="mt-6 bg-white p-6 rounded-lg shadow-sm">
+      <h2 class="text-xl font-semibold mb-3">About the city</h2>
+      <p id="aboutText" class="text-sm text-gray-700"></p>
+    </section>
+
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="modal-backdrop absolute inset-0"></div>
+    <div class="relative z-50 w-full max-w-2xl bg-white rounded-lg overflow-hidden shadow-xl">
+      <div class="p-5">
+        <div class="flex justify-between items-start">
+          <h3 id="modalTitle" class="text-xl font-semibold"></h3>
+          <button id="closeModal" class="text-gray-500">✕</button>
+        </div>
+        <p id="modalBody" class="mt-3 text-sm text-gray-700"></p>
+        <div id="modalExtras" class="mt-4"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- helper ---------- */
+// parse ?city=slug
+function getCitySlug() {
+  const params = new URLSearchParams(location.search);
+  return params.get('city') ? params.get('city').toLowerCase() : null;
+}
+
+/* ---------- render ---------- */
+function renderCity(city) {
+  if(!city) {
+    document.getElementById('app').innerHTML = '<div class="p-8 text-center">City not found. <a href="city-explorer.html" class="text-blue-600">Back to explorer</a></div>';
+    return;
+  }
+
+  document.title = `City Explorer - ${city.name}`;
+  document.getElementById('cityImage').src = city.image || 'https://placehold.co/1200x600?text=No+Image';
+  document.getElementById('cityName').textContent = city.name;
+  document.getElementById('cityTag').textContent = city.tagline;
+  document.getElementById('cityPop').textContent = city.population || 'N/A';
+  document.getElementById('cityCoords').textContent = city.coords ? `${city.coords.lat.toFixed(2)}, ${city.coords.lng.toFixed(2)}` : 'N/A';
+  document.getElementById('transportSummary').textContent = city.transport ? city.transport.summary : '';
+  // transport list
+  const tlist = document.getElementById('transportList'); tlist.innerHTML = '';
+  if(city.transport && city.transport.majorStations) {
+    city.transport.majorStations.forEach(s => { const li = document.createElement('li'); li.textContent = s; tlist.appendChild(li); });
+  }
+
+  // about
+  document.getElementById('aboutText').textContent = `${city.name} — ${city.tagline}. Population: ${city.population}.` + ' Use the sections below to explore attractions, restaurants, hotels and public services.';
+
+  // results: combine arrays into items with type
+  const items = [];
+  if(city.attractions) city.attractions.forEach(a => items.push({...a, type:'attraction'}));
+  if(city.restaurants) city.restaurants.forEach(r => items.push({...r, type:'restaurants'}));
+  if(city.hotels) city.hotels.forEach(h => items.push({...h, type:'hotels'}));
+  if(city.cafes) city.cafes.forEach(c => items.push({...c, type:'cafes'}));
+  if(city.emergency) {
+    // make emergency items
+    const e = city.emergency;
+    if(e.hospitals) e.hospitals.forEach(h => items.push({ title: h, desc: 'Hospital', type:'emergency' }));
+    if(e.police) e.police.forEach(p => items.push({ title: p, desc: 'Police', type:'emergency' }));
+    if(e.helplines) e.helplines.forEach(h => items.push({ title: h, desc: 'Helpline', type:'emergency' }));
+  }
+
+  // render grid
+  const results = document.getElementById('results'); results.innerHTML = '';
+  items.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'bg-white rounded-lg shadow border border-gray-200 overflow-hidden';
+    card.innerHTML = `
+      <div class="h-40 bg-gray-100 flex items-center justify-center text-gray-400">IMAGE</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h4 class="text-lg font-semibold text-gray-900">${it.title || it.name}</h4>
+          <span class="text-sm text-gray-500">${it.type}</span>
+        </div>
+        <p class="text-sm text-gray-600 mb-4">${it.desc || it.info || ''}</p>
+        <div class="flex items-center justify-between">
+          <button class="viewBtn px-3 py-2 bg-blue-600 text-white rounded text-sm">View Details</button>
+          <button class="mapBtn px-3 py-2 bg-white border rounded text-sm">Route</button>
+        </div>
+      </div>
+    `;
+    // attach data to card
+    card.querySelector('.viewBtn').addEventListener('click', () => showModal(it, city));
+    card.querySelector('.mapBtn').addEventListener('click', () => openInMaps(city));
+    results.appendChild(card);
+  });
+
+  // local search (filter)
+  document.getElementById('localSearch').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    results.childNodes.forEach(card => {
+      const txt = card.innerText.toLowerCase();
+      card.style.display = txt.includes(q) ? '' : 'none';
+    });
+  });
+
+  // filters
+  document.querySelectorAll('.filterBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      results.childNodes.forEach(card => {
+        if(filter === 'all') { card.style.display = ''; return; }
+        const type = card.querySelector('span.text-sm.text-gray-500') ? card.querySelector('span.text-sm.text-gray-500').innerText : '';
+        card.style.display = (type === filter) ? '' : 'none';
+      });
+    });
+  });
+}
+
+/* ---------- modal ---------- */
+function showModal(item, city) {
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('modalTitle').textContent = item.title || item.name;
+  const body = (item.desc || item.info || '') + (item.contact ? `\nContact: ${item.contact}` : '');
+  document.getElementById('modalBody').innerText = body;
+  document.getElementById('modalExtras').innerHTML = `
+    <div class="mt-3 text-sm text-gray-700">
+      <div><strong>City:</strong> ${city.name}</div>
+      ${item.type ? `<div><strong>Type:</strong> ${item.type}</div>` : ''}
+    </div>
+  `;
+}
+document.getElementById('closeModal').addEventListener('click', () => document.getElementById('modal').style.display = 'none');
+document.querySelector('.modal-backdrop').addEventListener('click', () => document.getElementById('modal').style.display = 'none');
+
+/* ---------- maps ---------- */
+function openInMaps(city) {
+  if(city.coords) {
+    const url = `https://www.google.com/maps/search/?api=1&query=${city.coords.lat},${city.coords.lng}`;
+    window.open(url, '_blank');
+  } else {
+    alert('Coordinates not available.');
+  }
+}
+
+/* ---------- init ---------- */
+(function init(){
+  // optional: set username from localStorage
+  const name = localStorage.getItem('username') || '';
+  if(name) document.getElementById('usernameTop').textContent = name;
+
+  const slug = getCitySlug();
+  const city = window.CITY_DATA ? window.CITY_DATA.find(c => c.slug === slug) : null;
+  renderCity(city);
+})();
+</script>
+</body>
+</html>

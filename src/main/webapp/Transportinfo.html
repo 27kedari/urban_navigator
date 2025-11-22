@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport Information | Smart Urban Navigator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      color: #0a2a43;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1b4b72;
+      text-decoration: none;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #008e76;
+    }
+
+    .back-btn span {
+      font-size: 20px;
+      margin-right: 6px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0a2a43;
+    }
+
+    p.subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #1b4b72;
+      margin-bottom: 30px;
+    }
+
+    .transport-section {
+      margin-bottom: 30px;
+    }
+
+    .transport-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1b4b72;
+      margin-bottom: 12px;
+    }
+
+    .transport-section table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .transport-section th, .transport-section td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #e1e8ed;
+    }
+
+    .transport-section th {
+      background-color: #f0f4f7;
+      color: #0a2a43;
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      padding: 20px;
+      background: #e8eef3;
+      border-radius: 12px;
+    }
+
+    .contact-info h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #0a2a43;
+    }
+
+    .contact-info p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #0a2a43;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Back Button -->
+    <div>
+      <a class="back-btn" onclick="goBack()">
+        <span>←</span> Back to Home
+      </a>
+    </div>
+
+    <h1>Transport Information</h1>
+    <p class="subtitle">Find details about city transport options, schedules, and fares.</p>
+
+    <!-- Bus Section -->
+    <div class="transport-section">
+      <h2>Bus Services</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Frequency</th>
+            <th>Fare</th>
+            <th>Timings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vijayawada – Guntur</td>
+            <td>Every 30 min</td>
+            <td>₹50</td>
+            <td>5:30 AM – 11:00 PM</td>
+          </tr>
+          <tr>
+            <td>Vijayawada – Tirupati</td>
+            <td>Every 1 hr</td>
+            <td>₹120</td>
+            <td>6:00 AM – 10:00 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Metro/Train Section -->
+    <div class="transport-section">
+      <h2>Train Services</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Frequency</th>
+            <th>Fare</th>
+            <th>Timings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vijayawada – Chennai</td>
+            <td>3 per day</td>
+            <td>₹350</td>
+            <td>6:00 AM, 12:00 PM, 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Vijayawada – Hyderabad</td>
+            <td>2 per day</td>
+            <td>₹400</td>
+            <td>7:00 AM, 5:00 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Taxi/Auto Section -->
+    <div class="transport-section">
+      <h2>Taxi & Auto Services</h2>
+      <p>City taxis and auto-rickshaws are available 24/7. Fares start from ₹30 and depend on distance traveled. You can also use ride-hailing apps for convenient bookings.</p>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3>For More Information</h3>
+      <p><strong>Email:</strong> transport@smarturbannavigator.com</p>
+      <p><strong>Phone:</strong> +91 9876543210</p>
+      <p><strong>Address:</strong> Transport Department, Smart City Avenue, Tech Park, India</p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 Smart Urban Navigator. All rights reserved.
+  </footer>
+
+  <script>
+    function goBack() {
+      window.location.href = "user-Homepage.html"; // Replace with your homepage path
+    }
+  </script>
+
+</body>
+</html>

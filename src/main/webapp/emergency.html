@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Help | Smart Urban Navigator</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#f5f7fa; color:#0a2a43; }
+  .container { max-width:900px; margin:40px auto; padding:30px 40px; background:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+  .back-btn { display:inline-flex; align-items:center; font-weight:600; color:#1b4b72; cursor:pointer; margin-bottom:20px; text-decoration:none; }
+  .back-btn span { font-size:20px; margin-right:6px; }
+  h1 { font-size:28px; font-weight:700; margin-bottom:10px; }
+  .subtitle { font-size:15px; color:#1b4b72; margin-bottom:25px; }
+  .section { margin-bottom:20px; padding:20px; border-radius:12px; background:#e6f0ff; cursor:pointer; transition:0.3s; text-decoration:none; color:#0a2a43; display:block; }
+  .section:hover { background:#cce0ff; }
+  .section h2 { font-size:22px; font-weight:700; margin-bottom:8px; }
+  .section p { font-size:15px; line-height:1.6; }
+  .links { margin-top:10px; font-size:14px; }
+  .links a { color:#1b4b72; text-decoration:underline; margin-right:15px; }
+  footer { text-align:center; padding:25px; font-size:14px; color:#0a2a43; margin-top:40px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back-btn" onclick="goBack()"><span>←</span>Back to Home</a>
+  <h1>Emergency Help</h1>
+  <p class="subtitle">Quick access to government emergency services and official websites in your city.</p>
+
+  <!-- Medical Helpline -->
+  <div class="section">
+    <h2>Medical Emergencies</h2>
+    <p>Call Ambulance: 102. Immediate assistance from government medical services.</p>
+    <div class="links">
+      <a href="tel:102">Call Now</a>
+      <a href="https://www.nhp.gov.in/" target="_blank">Official Health Page</a>
+    </div>
+  </div>
+
+  <!-- Fire Helpline -->
+  <div class="section">
+    <h2>Fire & Rescue</h2>
+    <p>Call Fire Helpline: 101. Quick response from official fire services.</p>
+    <div class="links">
+      <a href="tel:101">Call Now</a>
+      <a href="https://www.ndrf.gov.in/" target="_blank">Fire & Rescue Info</a>
+    </div>
+  </div>
+
+  <!-- Police Helpline -->
+  <div class="section">
+    <h2>Police & Safety</h2>
+    <p>Call Police Helpline: 100. For urgent law enforcement assistance.</p>
+    <div class="links">
+      <a href="tel:100">Call Now</a>
+      <a href="https://www.indianpolice.gov.in/" target="_blank">Official Police Page</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2025 Smart Urban Navigator. All rights reserved.</footer>
+
+<script>
+function goBack() { window.location.href="user-Homepage.html"; }
+</script>
+
+</body>
+</html>

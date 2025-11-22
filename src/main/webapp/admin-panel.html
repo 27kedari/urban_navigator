@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Panel - Andhra Pradesh Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-100 text-gray-800 font-inter antialiased">
+    <div class="page-content p-6 flex-grow">
+        <h2 class="text-2xl font-semibold text-gray-900 mb-6">Admin Panel</h2>
+        <p class="text-gray-600 mb-8">Manage city data and monitor system.</p>
+
+        <div class="flex space-x-4 mb-8 border-b border-gray-200">
+            <button class="px-4 py-2 text-blue-600 border-b-2 border-blue-600 font-medium">Overview</button>
+            <button class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent">City Data</button>
+            <button class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent">Users</button>
+            <button class="px-4 py-2 text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent">Alerts</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                <div class="p-3 bg-blue-100 rounded-full">
+                    <span class="material-icons text-blue-600 text-3xl">group</span>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm">Active Users</p>
+                    <p class="text-2xl font-bold text-blue-600">1,247</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                <div class="p-3 bg-green-100 rounded-full">
+                    <span class="material-icons text-green-600 text-3xl">cloud_done</span>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm">System Uptime</p>
+                    <p class="text-2xl font-bold text-green-600">98.5 %</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                <div class="p-3 bg-red-100 rounded-full">
+                    <span class="material-icons text-red-600 text-3xl">place</span>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm">POI Locations</p>
+                    <p class="text-2xl font-bold text-red-600">156</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md flex items-center space-x-4">
+                <div class="p-3 bg-orange-100 rounded-full">
+                    <span class="material-icons text-orange-600 text-3xl">alt_route</span>
+                </div>
+                <div>
+                    <p class="text-gray-500 text-sm">Active Routes</p>
+                    <p class="text-2xl font-bold text-orange-600">24</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h3>
+            <ul class="space-y-4 text-gray-700">
+                <li class="flex items-start">
+                    <span class="material-icons text-blue-500 text-lg mr-3">person_add</span>
+                    <div>
+                        <p><span class="font-medium">New user registered:</span> john.doe@example.com</p>
+                        <p class="text-xs text-gray-500">5 min ago</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-green-500 text-lg mr-3">update</span>
+                    <div>
+                        <p><span class="font-medium">Location data updated:</span> Central Park metadata</p>
+                        <p class="text-xs text-gray-500">15 min ago</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-yellow-500 text-lg mr-3">warning</span>
+                    <div>
+                        <p><span class="font-medium">System Alert:</span> High traffic detected in Hyderabad region</p>
+                        <p class="text-xs text-gray-500">30 min ago</p>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="material-icons text-purple-500 text-lg mr-3">storage</span>
+                    <div>
+                        <p><span class="font-medium">Database backup completed</span></p>
+                        <p class="text-xs text-gray-500">1 hour ago</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

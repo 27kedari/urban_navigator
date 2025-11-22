@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Explorer - Kurnool</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    .hero-gradient {
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.2),
+        rgba(0, 0, 0, 0.6)
+      );
+    }
+
+    .info-icon {
+      font-size: 2.7rem;
+      color: #2563eb;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="bg-white/90 backdrop-blur shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="text-2xl font-bold text-blue-700 tracking-wide">
+        Smart Urban Navigator
+      </div>
+
+      <nav class="space-x-8 text-gray-700 font-medium hidden md:flex">
+        <a href="user-Homepage.html" class="hover:text-blue-700 transition">Home</a>
+        <a href="#" class="hover:text-blue-700 transition">Explore Cities</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-80 md:h-[28rem] overflow-hidden">
+    <img src="../images/kurnool.jpg" class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 hero-gradient flex flex-col justify-end px-6 md:px-16 pb-10">
+      <h1 class="text-4xl md:text-6xl font-bold text-white drop-shadow-md">Kurnool</h1>
+      <p class="text-white/90 text-lg mt-3 md:text-xl">
+        The Gateway to Rayalaseema — Heritage, Hills & History
+      </p>
+    </div>
+  </section>
+
+  <!-- QUICK INFO GRID -->
+  <section class="max-w-7xl mx-auto px-6 py-14">
+
+    <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+
+      <a href="#cafes" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-mug-hot info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Cafes</h3>
+        <p class="text-gray-600 text-sm">Top hangout spots & premium brews</p>
+      </a>
+
+      <a href="#restaurants" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-utensils info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Restaurants</h3>
+        <p class="text-gray-600 text-sm">Best dining experiences</p>
+      </a>
+
+      <a href="#tourist" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-mountain-city info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Tourist Places</h3>
+        <p class="text-gray-600 text-sm">Forts, rivers & historic caves</p>
+      </a>
+
+      <a href="#temples" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-gopuram info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Temples</h3>
+        <p class="text-gray-600 text-sm">Spiritual heritage locations</p>
+      </a>
+
+      <a href="#hospitals" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-hospital info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Hospitals</h3>
+        <p class="text-gray-600 text-sm">Emergency & medical services</p>
+      </a>
+
+      <a href="#hotels" class="bg-white p-6 rounded-2xl shadow hover:-translate-y-1 transition text-center">
+        <i class="fa-solid fa-hotel info-icon mb-3"></i>
+        <h3 class="font-semibold text-lg">Hotels</h3>
+        <p class="text-gray-600 text-sm">Stay & accommodation</p>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- REUSABLE CARD TEMPLATE -->
+  <script>
+    function createCard(title, img, rating, cost, map, info) {
+      return `
+        <div class="bg-white rounded-xl shadow p-4 hover:shadow-lg transition">
+          <img src="${img}" class="w-full h-40 object-cover rounded-lg mb-3">
+          <h4 class="text-lg font-semibold">${title}</h4>
+          <p class="text-gray-600 text-sm mt-1">${info}</p>
+          <p class="text-yellow-500 font-semibold mt-1">⭐ ${rating}</p>
+          <p class="text-gray-700 font-medium">💰 ${cost}</p>
+
+          <div class="flex justify-between mt-3">
+            <a href="${map}" target="_blank"
+              class="text-blue-600 font-semibold hover:underline">Navigate</a>
+
+            <a href="../booking.html"
+              class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+              Book
+            </a>
+          </div>
+        </div>`;
+    }
+  </script>
+
+  <!-- CATEGORY SECTIONS -->
+  <section class="max-w-7xl mx-auto px-6">
+
+    <!-- CAFES -->
+    <h2 id="cafes" class="text-3xl font-bold mb-5 text-blue-700">Cafes in Kurnool</h2>
+    <div id="cafesList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
+
+    <!-- RESTAURANTS -->
+    <h2 id="restaurants" class="text-3xl font-bold mb-5 text-blue-700 mt-12">Restaurants</h2>
+    <div id="restaurantsList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
+
+    <!-- TOURIST PLACES -->
+    <h2 id="tourist" class="text-3xl font-bold mb-5 text-blue-700 mt-12">Tourist Places</h2>
+    <div id="touristList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
+
+    <!-- TEMPLES -->
+    <h2 id="temples" class="text-3xl font-bold mb-5 text-blue-700 mt-12">Temples</h2>
+    <div id="templesList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
+
+    <!-- HOSPITALS -->
+    <h2 id="hospitals" class="text-3xl font-bold mb-5 text-blue-700 mt-12">Hospitals</h2>
+    <div id="hospitalsList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
+
+    <!-- HOTELS -->
+    <h2 id="hotels" class="text-3xl font-bold mb-5 text-blue-700 mt-12">Hotels</h2>
+    <div id="hotelsList" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 mb-20"></div>
+
+  </section>
+
+  <!-- DATA INJECTION -->
+  <script>
+    const cafes = [
+      ["Cafe Brew House", "../images/cafe1.jpg", "4.5", "₹200–₹350", "https://maps.app.goo.gl/abc1", "Premium coffees & pastries"],
+      ["Urban Café", "../images/cafe2.jpg", "4.3", "₹150–₹300", "https://maps.app.goo.gl/abc2", "Chill ambience & snacks"],
+      ["Bakers Street", "../images/cafe3.jpg", "4.2", "₹120–₹250", "https://maps.app.goo.gl/abc3", "Fresh bakery & cakes"],
+      ["Café Lounge", "../images/cafe4.jpg", "4.4", "₹180–₹330", "https://maps.app.goo.gl/abc4", "Great coffee & sandwiches"],
+      ["Mocha Magic", "../images/cafe5.jpg", "4.1", "₹140–₹260", "https://maps.app.goo.gl/abc5", "Iced coffee speciality"],
+      ["Royal Café", "../images/cafe6.jpg", "4.0", "₹100–₹220", "https://maps.app.goo.gl/abc6", "Affordable, cozy spot"]
+    ];
+
+    const restaurants = [
+      ["Hotel Suraj Grand", "../images/rest1.jpg", "4.5", "₹300–₹500", "https://maps.app.goo.gl/r1", "Popular family restaurant"],
+      ["VR Family Restaurant", "../images/rest2.jpg", "4.4", "₹250–₹450", "https://maps.app.goo.gl/r2", "Great biryani & meals"],
+      ["Spicy House", "../images/rest3.jpg", "4.2", "₹200–₹400", "https://maps.app.goo.gl/r3", "Andhra-style dishes"],
+      ["Blue Fox", "../images/rest4.jpg", "4.3", "₹400–₹700", "https://maps.app.goo.gl/r4", "Fine dining"],
+      ["Kings Court", "../images/rest5.jpg", "4.1", "₹250–₹500", "https://maps.app.goo.gl/r5", "North Indian specials"],
+      ["Udupi Hotel", "../images/rest6.jpg", "4.0", "₹120–₹300", "https://maps.app.goo.gl/r6", "Pure veg multi-cuisine"]
+    ];
+
+    const tourist = [
+      ["Konda Reddy Fort", "../images/t1.jpg", "4.6", "Free", "https://maps.app.goo.gl/t1", "Historic landmark"],
+      ["Belum Caves", "../images/t2.jpg", "4.7", "₹60", "https://maps.app.goo.gl/t2", "Longest caves in India"],
+      ["Oravakallu Rock Garden", "../images/t3.jpg", "4.5", "₹20", "https://maps.app.goo.gl/t3", "Rock formations & viewpoints"],
+      ["Rollapadu Sanctuary", "../images/t4.jpg", "4.4", "₹50", "https://maps.app.goo.gl/t4", "Wildlife & great bird watching"],
+      ["Ahobilam", "../images/t5.jpg", "4.8", "Free", "https://maps.app.goo.gl/t5", "Famous Narasimha temples"],
+      ["Mahanandi Temple", "../images/t6.jpg", "4.6", "Free", "https://maps.app.goo.gl/t6", "Holy springs & peaceful surroundings"]
+    ];
+
+    const temples = [
+      ["Sai Baba Temple", "../images/temp1.jpg", "4.7", "Free", "https://maps.app.goo.gl/a1", "Popular spiritual center"],
+      ["Anjaneya Swamy Temple", "../images/temp2.jpg", "4.6", "Free", "https://maps.app.goo.gl/a2", "Located atop a hill"],
+      ["Iskcon Temple", "../images/temp3.jpg", "4.7", "Free", "https://maps.app.goo.gl/a3", "Peaceful devotional place"],
+      ["Shirdi Sai Temple", "../images/temp4.jpg", "4.5", "Free", "https://maps.app.goo.gl/a4", "Daily devotional events"],
+      ["Lakshmi Narasimha Swamy Temple", "../images/temp5.jpg", "4.6", "Free", "https://maps.app.goo.gl/a5", "Ancient architecture"],
+      ["Venkateswara Swamy Temple", "../images/temp6.jpg", "4.4", "Free", "https://maps.app.goo.gl/a6", "Famous local temple"]
+    ];
+
+    const hospitals = [
+      ["Kurnool General Hospital", "../images/h1.jpg", "4.3", "₹200–₹600", "https://maps.app.goo.gl/h1", "Govt. multi-specialty"],
+      ["Apollo Hospital", "../images/h2.jpg", "4.4", "₹400–₹1000", "https://maps.app.goo.gl/h2", "Advanced treatment"],
+      ["Ramya Hospital", "../images/h3.jpg", "4.1", "₹250–₹700", "https://maps.app.goo.gl/h3", "Emergency care"],
+      ["Sanjeevani", "../images/h4.jpg", "4.2", "₹300–₹800", "https://maps.app.goo.gl/h4", "Multi-specialty"],
+      ["Care Hospital", "../images/h5.jpg", "4.0", "₹250–₹650", "https://maps.app.goo.gl/h5", "Critical care"],
+      ["Medicover Hospital", "../images/h6.jpg", "4.3", "₹300–₹900", "https://maps.app.goo.gl/h6", "24/7 medical support"]
+    ];
+
+    const hotels = [
+      ["Hotel Mourya Inn", "../images/ht1.jpg", "4.5", "₹1200–₹2000", "https://maps.app.goo.gl/hh1", "Premium stay"],
+      ["Sai Krishna Residency", "../images/ht2.jpg", "4.3", "₹900–₹1500", "https://maps.app.goo.gl/hh2", "Budget friendly"],
+      ["Suraj Grand", "../images/ht3.jpg", "4.4", "₹1400–₹2200", "https://maps.app.goo.gl/hh3", "Luxury rooms"],
+      ["Blue Moon Residency", "../images/ht4.jpg", "4.2", "₹1000–₹1700", "https://maps.app.goo.gl/hh4", "Comfortable stay"],
+      ["Rajeshwari Hotel", "../images/ht5.jpg", "4.1", "₹800–₹1400", "https://maps.app.goo.gl/hh5", "Affordable rooms"],
+      ["Hotel Sree Murali", "../images/ht6.jpg", "4.0", "₹700–₹1200", "https://maps.app.goo.gl/hh6", "Good service"]
+    ];
+
+    function render(list, id) {
+      document.getElementById(id).innerHTML = list
+        .map(i => createCard(...i))
+        .join("");
+    }
+
+    render(cafes, "cafesList");
+    render(restaurants, "restaurantsList");
+    render(tourist, "touristList");
+    render(temples, "templesList");
+    render(hospitals, "hospitalsList");
+    render(hotels, "hotelsList");
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="bg-white shadow-inner mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-gray-500 text-sm">
+      © 2025 Smart Urban Navigator. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

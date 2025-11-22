@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Select Role - Smart Urban Navigator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Full page layout with same background as index */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* Use the same background as index page */
+      background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    }
+
+    /* Container for role selection */
+    .role-container {
+      text-align: center;
+      background-color: rgba(255,255,255,0.95);
+      padding: 50px 60px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      min-width: 300px;
+    }
+
+    .role-container h1 {
+      margin-bottom: 30px;
+      color: #333;
+      font-size: 32px;
+    }
+
+    /* Professional button styling */
+    .role-container .btn {
+      margin: 10px;
+      padding: 15px 40px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(to right, #007bff, #00d4ff);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .role-container .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      background: linear-gradient(to right, #0056b3, #00aaff);
+    }
+  </style>
+</head>
+<body>
+  <div class="role-container">
+    <h1>Select Your Role</h1>
+    <div>
+      <button id="adminBtn" class="btn">Admin</button>
+      <button id="userBtn" class="btn">User</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('adminBtn').addEventListener('click', () => {
+      window.location.href = 'signin-admin.html?role=admin';
+    });
+
+    document.getElementById('userBtn').addEventListener('click', () => {
+      window.location.href = 'signin.html?role=user';
+    });
+  </script>
+</body>
+</html>
